@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}*,*::before,*::after{box-sizing:border-box}</style>
+<title>Beshr Alsioufy</title>
+
+<meta name="description" content="ENG 220 e-portfolio of Mohamad Beshr Alsioufy, Computer Engineering student at Hamad Bin Khalifa University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap">
+<style>
+:root{
+  /* Layout: a centered masthead with tabs; each tab is its own page built from flat color squares and isometric cube icons */
+  --paper:#FBFBF9; --ink:#202020; --ink-2:#575754; --ink-3:#8C8C87; --line:#E4E4DF; --panel:#FFFFFF;
+  --cube:#141414;
+  --sky:#A9C6DD; --coral:#EC7A57; --sand:#EBB74E; --sea:#7FC4B3; --lilac:#BDB1DE; --pistachio:#C6D59B; --rose:#E9A3A0; --apricot:#F2C29B;
+  --font:"Jost","Futura","Century Gothic","Avenir Next",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --wrap:1120px; --gap:clamp(16px,2.6vw,30px);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#1B1C1D; --ink:#EDEDEA; --ink-2:#BDBDB7; --ink-3:#8C8C86; --line:#33342F; --panel:#242527; color-scheme:dark } }
+:root[data-theme="dark"]{ --paper:#1B1C1D; --ink:#EDEDEA; --ink-2:#BDBDB7; --ink-3:#8C8C86; --line:#33342F; --panel:#242527; color-scheme:dark }
+
+[hidden]{ display:none !important }
+body{ background:var(--paper); color:var(--ink); font-family:var(--font); font-size:17px; line-height:1.6; font-weight:400;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility }
+.site{ padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:0 36px }
+.wrap{ max-width:var(--wrap); margin-inline:auto }
+a{ color:inherit }
+:focus-visible{ outline:3px solid var(--ink); outline-offset:4px }
+h1,h2,h3,h4{ text-wrap:balance; margin:0 }
+p{ margin:0 }
+
+/* masthead + tabs */
+.masthead{ text-align:center; padding-block:30px 8px }
+.name{ font-size:clamp(30px,5.4vw,52px); font-weight:500; letter-spacing:.035em; text-transform:uppercase; line-height:1.05 }
+.name a{ text-decoration:none }
+.tagline{ margin-top:14px; font-size:clamp(11.5px,1.4vw,14px); letter-spacing:.34em; color:var(--ink-3) }
+.tabs{ display:flex; justify-content:center; gap:4px clamp(16px,3.4vw,42px); flex-wrap:wrap; margin-top:30px; border-bottom:1px solid var(--line) }
+.tabs a{ position:relative; font-size:13px; letter-spacing:.16em; text-transform:uppercase; text-decoration:none; color:var(--ink-3); padding:12px 2px 16px; transition:color .2s }
+.tabs a:hover{ color:var(--ink) }
+.tabs a::after{ content:""; position:absolute; left:50%; bottom:-1px; width:100%; height:3px; background:var(--tab, var(--ink)); transform:translateX(-50%) scaleX(0); transition:transform .3s cubic-bezier(.3,.7,.2,1) }
+.tabs a[aria-current="page"]{ color:var(--ink) }
+.tabs a[aria-current="page"]::after{ transform:translateX(-50%) scaleX(1) }
+
+.page{ padding-top:clamp(36px,6vw,64px) }
+.sec-head{ text-align:center; font-size:clamp(17px,2vw,20px); font-weight:400; letter-spacing:.3em; text-transform:uppercase }
+.sec-lead{ text-align:center; color:var(--ink-2); max-width:58ch; margin:12px auto 0 }
+
+/* home hero */
+.hero{ display:grid; grid-template-columns:5fr 7fr; gap:clamp(28px,5vw,72px); align-items:center }
+.hero .portrait{ position:relative; margin:0 18px 18px 0; isolation:isolate }
+.hero .portrait::before{ content:""; position:absolute; inset:18px -18px -18px 18px; background:var(--sky); z-index:-1 }
+.hero .portrait img{ display:block; width:100%; height:auto; aspect-ratio:1; object-fit:cover; background:var(--line) }
+.intro{ min-width:0 }
+.hello{ font-size:clamp(34px,4.6vw,54px); font-weight:400; line-height:1.05; letter-spacing:-.005em }
+.role{ font-size:clamp(17px,1.8vw,20px); color:var(--ink); margin-top:12px; font-weight:500 }
+.intro p.body{ color:var(--ink-2); font-size:clamp(16px,1.55vw,17.5px); max-width:56ch; margin-top:16px }
+.details{ margin:26px 0 0; padding:18px 0 0; border-top:1px solid var(--line); display:grid; grid-template-columns:auto 1fr; gap:8px 22px; font-size:15.5px; max-width:520px }
+.details dt{ color:var(--ink-3); letter-spacing:.12em; text-transform:uppercase; font-size:12.5px; padding-top:2px }
+.details dd{ margin:0; min-width:0; overflow-wrap:anywhere; display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+.details a{ text-underline-offset:3px }
+.mini-copy{ font:inherit; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); background:none; border:0; padding:2px 0; cursor:pointer; text-decoration:underline; text-underline-offset:3px }
+.mini-copy:hover{ color:var(--ink) }
+.actions{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px }
+.btn{ display:inline-flex; align-items:center; font:inherit; font-size:13px; letter-spacing:.14em; text-transform:uppercase; text-decoration:none;
+  padding:13px 22px; border:1.5px solid var(--ink); background:transparent; color:var(--ink); cursor:pointer; transition:background .2s, color .2s }
+.btn:hover{ background:var(--ink); color:var(--paper) }
+.btn.solid{ background:var(--ink); color:var(--paper) }
+.btn.solid:hover{ background:transparent; color:var(--ink) }
+
+.home-block{ margin-top:clamp(70px,9vw,110px) }
+.block-head{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; padding-bottom:16px; margin-bottom:26px; border-bottom:1px solid var(--line) }
+.block-head h2{ font-size:clamp(16px,1.8vw,18px); font-weight:400; letter-spacing:.28em; text-transform:uppercase }
+.block-head a, .block-head span{ font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); text-decoration:none }
+.block-head a:hover{ color:var(--ink) }
+
+/* tiles */
+.tiles{ list-style:none; margin:0; padding:0 }
+.tiles.strip{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:clamp(14px,2vw,24px) }
+.tiles.grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(34px,4.4vw,48px) var(--gap); margin-top:44px }
+.tile-link{ display:block; text-decoration:none; color:var(--ink) }
+.tile{ display:grid; place-items:center; aspect-ratio:1; max-width:100%; background:var(--c); transition:filter .3s }
+.icon-wrap{ display:block; width:54%; animation:rise .8s cubic-bezier(.2,.7,.2,1) both; animation-delay:calc(var(--i) * 90ms + 100ms) }
+.cube{ display:block; width:100%; height:auto; color:var(--cube); overflow:visible; transition:transform .4s cubic-bezier(.3,.7,.2,1) }
+.tile-link:hover .tile{ filter:saturate(1.12) brightness(.97) }
+.tile-link:hover .cube{ transform:translateY(-7%) }
+.cap{ display:block; text-align:center; margin-top:16px }
+.cap-title{ display:block; font-size:14px; letter-spacing:.14em; text-transform:uppercase }
+.cap-sub{ display:block; font-size:14px; color:var(--ink-3); margin-top:2px }
+.strip .cap{ margin-top:12px }
+.strip .cap-title{ font-size:12px; letter-spacing:.1em }
+.strip .cap-sub{ font-size:12.5px; line-height:1.4 }
+@keyframes rise{ from{ transform:translateY(16%); opacity:0 } to{ transform:none; opacity:1 } }
+
+/* coursework */
+.courses{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:var(--gap) }
+.courses li{ display:grid; gap:6px; align-content:start; padding-top:14px; border-top:4px solid var(--c) }
+.code{ font-weight:500; font-size:19px; letter-spacing:.03em; white-space:nowrap }
+.ct{ color:var(--ink-2); font-size:15px; line-height:1.45; min-width:0 }
+.courses .sq{ display:none }
+
+/* page bands */
+.band{ background:var(--c); display:grid; place-items:center; height:clamp(240px,34vw,400px) }
+.band .cube{ width:clamp(170px,22vw,260px) }
+.band.short{ height:clamp(190px,24vw,280px) }
+.band.short .cube{ width:clamp(130px,15vw,180px) }
+.p-head{ text-align:center; padding-block:42px 6px }
+.p-title{ font-size:clamp(22px,3vw,30px); font-weight:400; letter-spacing:.24em; text-transform:uppercase }
+.p-sub{ font-size:clamp(18px,2.2vw,22px); margin-top:10px; color:var(--ink-2) }
+.p-meta{ margin-top:6px; font-size:14px; letter-spacing:.12em; color:var(--ink-3) }
+
+/* about this assignment */
+.asg{ max-width:900px; margin:34px auto 0; display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:18px 40px; padding:24px 28px 26px;
+  background:color-mix(in srgb, var(--c) 16%, var(--panel)); border-top:4px solid var(--c) }
+.asg h3{ font-size:12.5px; font-weight:400; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-2); margin-bottom:10px }
+.asg p{ font-size:16.5px; line-height:1.6 }
+.asg-team{ margin-top:12px !important; font-size:15px !important; color:var(--ink-2) }
+.asg-team strong{ font-weight:500; color:var(--ink) }
+.skills-list{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px }
+.skills-list li{ font-size:14.5px; line-height:1.3; padding:6px 12px; background:var(--panel); border:1px solid var(--line) }
+
+/* résumé */
+.resume{ max-width:900px; margin:44px auto 0; display:grid; gap:clamp(40px,5vw,56px) }
+.r-head{ display:flex; align-items:center; gap:12px; font-size:14px; font-weight:400; letter-spacing:.22em; text-transform:uppercase; padding-bottom:12px; border-bottom:1px solid var(--line); margin-bottom:6px }
+.r-head .sq{ display:block; width:12px; height:12px; background:var(--c) }
+.entry{ display:grid; grid-template-columns:170px minmax(0,1fr); gap:4px 28px; padding:18px 0; border-bottom:1px solid var(--line) }
+.entry:last-child{ border-bottom:0 }
+.entry .date{ font-size:14.5px; color:var(--ink-3); font-variant-numeric:tabular-nums; padding-top:3px }
+.entry h4{ font-size:18.5px; font-weight:500; line-height:1.35 }
+.org{ margin-top:2px; color:var(--ink-2); font-size:15.5px }
+.entry ul{ margin:10px 0 0; padding:0; list-style:none; display:grid; gap:6px }
+.entry li{ position:relative; padding-left:20px; font-size:16px; color:var(--ink-2) }
+.entry li::before{ content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px; background:var(--c) }
+.skill-v{ color:var(--ink-2) }
+.r-foot{ text-align:center; margin-top:40px }
+
+/* contact */
+.contact-body{ max-width:760px; margin:36px auto 0; text-align:center }
+.email{ display:block; font-size:clamp(22px,4.4vw,40px); font-weight:400; margin:6px 0 26px; user-select:all; overflow-wrap:anywhere }
+.contact-body .actions{ justify-content:center }
+.contact-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--gap); margin-top:56px; text-align:left }
+.contact-grid div{ border-top:4px solid var(--c); padding-top:14px; min-width:0 }
+.contact-grid h3{ font-size:12.5px; font-weight:400; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3) }
+.contact-grid p{ margin-top:6px; overflow-wrap:anywhere }
+
+/* project pages */
+.back{ display:inline-block; font-size:13px; letter-spacing:.14em; text-transform:uppercase; text-decoration:none; color:var(--ink-3); margin-bottom:18px }
+.back:hover{ color:var(--ink) }
+.prose{ max-width:690px; margin:30px auto 0; min-width:0 }
+.prose.widep{ max-width:900px }
+.prose p{ margin:0 0 18px; font-size:18px; line-height:1.68 }
+.prose h3{ font-size:22px; font-weight:500; margin:44px 0 12px }
+.prose h4{ font-size:19px; font-weight:500; margin:0 0 10px; display:flex; align-items:center; gap:14px }
+.prose code{ font-family:var(--mono); font-size:.86em; background:var(--panel); border:1px solid var(--line); padding:1px 6px; overflow-wrap:anywhere }
+.prose strong{ font-weight:500 }
+.fig{ margin:24px 0 30px; background:#FFFFFF; border:1px solid var(--line); padding:clamp(10px,2vw,22px) }
+.fig img{ display:block; width:100%; height:auto }
+.fig figcaption{ font-size:14px; color:#6A6A66; text-align:center; margin-top:10px }
+.ai-note{ margin:34px 0 0; padding:18px 20px; background:color-mix(in srgb, var(--c) 22%, transparent); font-size:16px }
+.ai-note strong{ font-weight:500 }
+.needs{ margin:0 0 18px; padding-left:22px; font-size:18px }
+.needs li{ margin-bottom:4px }
+.steps{ list-style:none; margin:0; padding:0; display:grid; gap:30px }
+.step-n{ flex:none; display:grid; place-items:center; width:38px; height:38px; background:var(--c); color:var(--cube); font-weight:500; font-size:18px }
+.steps li > p{ padding-left:52px }
+.callout{ font-size:16px !important; padding:12px 16px; background:var(--panel); border:1px solid var(--line); margin-left:52px }
+.callout.caution{ border-color:color-mix(in srgb, var(--coral) 70%, var(--line)); background:color-mix(in srgb, var(--coral) 12%, var(--panel)) }
+.steps li > p.callout{ padding-left:16px }
+.pending{ border:1.5px dashed var(--line); padding:18px 20px; color:var(--ink-3); font-size:16px !important }
+.learn{ list-style:none; margin:0 0 18px; padding:0; display:grid; gap:12px }
+.learn li{ position:relative; padding-left:24px; font-size:18px; line-height:1.6 }
+.learn li::before{ content:""; position:absolute; left:2px; top:.6em; width:9px; height:9px; background:var(--c) }
+
+/* events */
+.event{ margin-top:10px }
+.event.minor{ margin-top:56px; padding-top:34px; border-top:1px solid var(--line) }
+.ev-type{ font-size:12.5px !important; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-2); margin-bottom:8px !important }
+.prose .ev-title{ font-size:clamp(22px,2.6vw,27px); line-height:1.25; margin:0 0 18px }
+.event.minor .ev-title{ font-size:22px }
+.ev-facts{ display:grid; grid-template-columns:auto minmax(0,1fr); gap:8px 20px; margin:0 0 8px; padding:16px 18px; background:color-mix(in srgb, var(--c) 18%, var(--panel)); border-top:4px solid var(--c); font-size:16px }
+.ev-facts dt{ font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-2); padding-top:3px }
+.ev-facts dd{ margin:0; min-width:0 }
+.prose .event h4{ font-size:19px; margin:30px 0 10px }
+.ev-link{ font-size:15px !important; margin-top:6px !important }
+.ev-link a{ text-underline-offset:3px; color:var(--ink-2) }
+
+/* reflections */
+.reflection{ margin-top:50px; padding:28px 28px 8px; background:var(--panel); border:1px solid var(--line); border-top:4px solid var(--c) }
+.prose .reflection h3{ margin-top:0 }
+.rf{ margin-top:18px }
+.prose .rf h4{ font-size:12.5px; font-weight:400; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-2); gap:10px; margin-bottom:6px }
+.prose .rf h4::before{ content:""; width:9px; height:9px; background:var(--c); flex:none }
+.prose .rf p{ font-size:17px }
+
+/* video */
+.wide{ max-width:980px; margin:26px auto 0 }
+.vid-link{ position:relative; display:block; aspect-ratio:16/9; max-width:100%; overflow:hidden; border:1px solid var(--line); background:var(--panel); text-decoration:none }
+.vid-link img{ display:block; width:100%; height:100%; object-fit:cover; filter:blur(3px) brightness(.62) saturate(.9); transform:scale(1.05); transition:transform .6s cubic-bezier(.3,.7,.2,1) }
+.vid-link::after{ content:""; position:absolute; inset:0; background:rgba(12,24,28,.38); transition:background .3s }
+.vid-link:hover img{ transform:scale(1.08) }
+.vid-link:hover::after{ background:rgba(12,24,28,.46) }
+.vid-play{ position:absolute; inset:0; z-index:1; display:grid; place-items:center; align-content:center; gap:10px; color:#FFFFFF; text-align:center; padding:16px }
+.vid-play svg{ width:clamp(56px,8vw,86px); height:auto }
+.vid-cta{ font-size:clamp(15px,2vw,19px); letter-spacing:.18em; text-transform:uppercase }
+.vid-sub{ font-size:14px; opacity:.85 }
+.vid-frame{ display:block; width:100%; aspect-ratio:16/9; border:0; background:#000 }
+.vid-alt{ margin-top:10px; font-size:14.5px; color:var(--ink-3); text-align:center }
+
+/* slide / page viewer */
+.deck-stage{ background:var(--panel); border:1px solid var(--line); aspect-ratio:16/9; max-width:100%; overflow:hidden; touch-action:pan-y }
+.deck-img{ display:block; width:100%; height:auto; transition:opacity .18s }
+.deck-img.swap{ opacity:.35 }
+.deck-bar{ display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:14px; margin-top:14px }
+.deck-btn{ width:46px; height:46px; display:grid; place-items:center; border:1.5px solid var(--ink); background:transparent; color:var(--ink); cursor:pointer; transition:background .2s, color .2s }
+.deck-btn svg{ width:20px; height:20px }
+.deck-btn:hover:not(:disabled){ background:var(--ink); color:var(--paper) }
+.deck-btn:disabled{ opacity:.28; cursor:default }
+.deck-count{ text-align:center; min-width:0 }
+.deck-title{ display:block; font-size:16px; font-weight:500 }
+.deck-n{ display:block; font-size:13px; letter-spacing:.12em; color:var(--ink-3); font-variant-numeric:tabular-nums }
+.narration{ margin:16px 0 0; padding:16px 20px; background:color-mix(in srgb, var(--c) 20%, transparent) }
+.narration figcaption{ font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-2) }
+.narration p{ margin-top:6px; font-size:16.5px; line-height:1.6 }
+.deck-thumbs{ list-style:none; margin:16px 0 0; padding:0; display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:8px }
+.thumb{ display:block; width:100%; padding:0; border:2px solid transparent; background:var(--panel); cursor:pointer; opacity:.6; transition:opacity .2s, border-color .2s }
+.thumb img{ display:block; width:100%; height:auto; background:#FFFFFF }
+.thumb:hover{ opacity:1 }
+.thumb[aria-current="true"]{ border-color:var(--ink); opacity:1 }
+.deck.tall{ max-width:640px; margin-inline:auto }
+.deck.tall .deck-stage{ aspect-ratio:1275/1650 }
+.deck.tall .deck-thumbs{ grid-template-columns:repeat(8,minmax(0,1fr)) }
+.pdf-link{ text-align:center; margin-top:22px !important }
+
+/* proposal: stats + timeline */
+.stats{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; margin:6px 0 10px }
+.stat{ border-top:4px solid var(--c); padding-top:12px; min-width:0 }
+.stat b{ display:block; font-size:clamp(22px,2.6vw,28px); font-weight:500; line-height:1.15; white-space:nowrap }
+.stat span{ display:block; margin-top:6px; font-size:14.5px; line-height:1.45; color:var(--ink-2) }
+.tl{ margin:8px 0 10px }
+.tl-bar{ display:flex; gap:3px; height:14px }
+.tl-bar span{ flex:var(--m) 1 0 }
+.tl-list{ list-style:none; margin:16px 0 0; padding:0; display:grid; gap:0 }
+.tl-list li{ display:grid; grid-template-columns:12px 128px minmax(0,1fr); gap:14px; align-items:baseline; padding:11px 0; border-bottom:1px solid var(--line); font-size:16px; color:var(--ink-2) }
+.tl-list .sq{ display:block; width:12px; height:12px; background:var(--c); align-self:center }
+.tl-m{ font-variant-numeric:tabular-nums; color:var(--ink-3); font-size:14.5px }
+.tl-list strong{ color:var(--ink); font-weight:500 }
+
+/* reflections page */
+.ai-table-wrap{ overflow-x:auto; margin-top:8px }
+.ai-table{ width:100%; min-width:680px; border-collapse:collapse; font-size:15.5px; line-height:1.5 }
+.ai-table th{ text-align:left; font-weight:400; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-2); padding:10px 14px 10px 0; border-bottom:2px solid var(--ink); vertical-align:bottom }
+.ai-table td{ padding:16px 14px 16px 0; border-bottom:1px solid var(--line); vertical-align:top; color:var(--ink-2) }
+.ai-table td:first-child{ width:24%; color:var(--ink); font-weight:500 }
+.ai-table td:first-child a{ text-decoration:none; display:inline-flex; gap:10px; align-items:baseline }
+.ai-table td:first-child a:hover{ text-decoration:underline; text-underline-offset:3px }
+.ai-table .sq{ display:inline-block; width:10px; height:10px; background:var(--c); flex:none }
+.tw{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--gap); margin-top:8px }
+.tw > div{ border-top:4px solid var(--c); padding-top:14px; min-width:0; display:flex; flex-direction:column }
+.tw h4{ font-size:18px !important; font-weight:500 }
+.tw p{ font-size:16px !important; color:var(--ink-2); margin:4px 0 12px !important; flex:1 }
+.tw a{ font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; text-decoration:none; color:var(--ink-3) }
+.tw a:hover{ color:var(--ink) }
+
+.p-nav{ display:grid; grid-template-columns:1fr auto 1fr; align-items:end; gap:16px; max-width:900px; margin:70px auto 0; padding-top:24px; border-top:1px solid var(--line) }
+.p-nav a{ text-decoration:none; font-size:15px }
+.p-nav a span{ display:block; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3) }
+.p-nav a:hover{ text-decoration:underline; text-underline-offset:4px }
+.p-next{ text-align:right }
+.p-all{ font-size:13px !important; letter-spacing:.14em; text-transform:uppercase }
+
+.foot{ text-align:center; color:var(--ink-3); font-size:13px; letter-spacing:.06em; margin-top:clamp(70px,9vw,110px); padding-top:22px; border-top:1px solid var(--line) }
+
+/* view transitions */
+::view-transition-group(hero-bg), ::view-transition-group(hero-icon){ animation-duration:.55s; animation-timing-function:cubic-bezier(.3,.7,.2,1) }
+::view-transition-old(hero-bg), ::view-transition-new(hero-bg){ width:100%; height:100%; object-fit:fill }
+::view-transition-old(root), ::view-transition-new(root){ animation-duration:.28s }
+
+@media (max-width: 960px){
+  .tiles.strip{ grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:28px }
+}
+@media (max-width: 900px){
+  .hero{ grid-template-columns:1fr 1fr }
+  .tiles.grid{ grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .courses{ grid-template-columns:1fr; gap:0 }
+  .courses li{ grid-template-columns:14px 100px 1fr; align-items:baseline; gap:14px; padding:13px 0; border-top:0; border-bottom:1px solid var(--line) }
+  .courses .sq{ display:block; width:12px; height:12px; background:var(--c); align-self:center }
+  .code{ font-size:17px }
+  .stats{ grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .tw{ grid-template-columns:1fr }
+}
+@media (max-width: 680px){
+  .hero{ grid-template-columns:1fr }
+  .portrait{ max-width:420px }
+  .tiles.strip{ display:flex; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:6px; gap:16px }
+  .tiles.strip .tile-item{ flex:0 0 44%; scroll-snap-align:start }
+  .tiles.grid{ grid-template-columns:1fr; max-width:420px; margin-inline:auto }
+  .asg{ grid-template-columns:1fr; padding:20px }
+  .entry{ grid-template-columns:1fr; gap:4px }
+  .entry .date{ padding-top:0 }
+  .contact-grid{ grid-template-columns:1fr }
+  .steps li > p{ padding-left:0 }
+  .callout{ margin-left:0 }
+  .reflection{ padding:22px 18px 4px }
+  .p-nav{ grid-template-columns:1fr 1fr }
+  .deck-thumbs{ grid-template-columns:repeat(5,minmax(0,1fr)) }
+  .deck.tall .deck-thumbs{ grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .deck-title{ font-size:14.5px }
+  .p-all{ display:none }
+  .courses li{ grid-template-columns:14px 86px 1fr; gap:10px }
+  .tl-list li{ grid-template-columns:12px minmax(0,1fr); }
+  .tl-m{ grid-column:2 }
+  .tl-list li > span:last-child{ grid-column:2 }
+  .tabs{ gap:2px 16px }
+  .ev-facts{ grid-template-columns:1fr; gap:2px 0 }
+  .ev-facts dd{ margin-bottom:8px }
+  .tabs a{ font-size:11.5px; letter-spacing:.1em; padding:10px 1px 13px }
+  .tagline{ letter-spacing:.18em; font-size:11.5px }
+}
+@media (prefers-reduced-motion: reduce){
+  .icon-wrap{ animation:none }
+  .cube,.tile,.btn,.tabs a::after,.vid-link img{ transition:none }
+}
+</style>
+</head>
+<body>
+
+<div class="site">
+  <header class="masthead wrap">
+    <h1 class="name"><a href="#home">Beshr Alsioufy</a></h1>
+    <p class="tagline">Computer Engineering &nbsp;|&nbsp; AI Research &nbsp;|&nbsp; Debate</p>
+    <nav class="tabs" aria-label="Pages">
+      <a href="#home" style="--tab:var(--sky)">Home</a>
+      <a href="#projects" style="--tab:var(--coral)">Projects</a>
+      <a href="#resume" style="--tab:var(--lilac)">Résumé</a>
+      <a href="#reflections" style="--tab:var(--apricot)">Reflections</a>
+      <a href="#contact" style="--tab:var(--rose)">Contact</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="page home" data-page="home" aria-label="Home">
+      <div class="hero">
+        <figure class="portrait">
+          <img src="me.jpg" width="1100" height="1100" alt="Beshr Alsioufy smiling outdoors on a university campus, wearing a dark button-up shirt over a white t-shirt.">
+        </figure>
+        <div class="intro">
+          <h2 class="hello">Hi, I&rsquo;m Beshr.</h2>
+          <p class="role">Computer Engineering (Honors) student at Hamad Bin Khalifa University</p>
+          <p class="body">I&rsquo;m in my third year at HBKU, and most of my work sits between AI research and software that people use every day. At Sina Labs I benchmarked Arabic language models on H200 GPUs, and at HBKU&rsquo;s Health and Counselling Center I helped launch Enta Bikhair, a mental health screening tool used by more than 500 students.</p>
+          <p class="body">Outside the lab I debate. I led HBKU&rsquo;s Arabic Debate Club and won 3rd Best Speaker at the National Universities Debating Championship. I&rsquo;m looking for 2027 internships in AI, operations and consulting. This site collects my ENG&nbsp;220 work from Fall 2026.</p>
+          <dl class="details">
+            <dt>Email</dt><dd><span id="home-email">moal69107@hbku.edu.qa</span><button class="mini-copy" type="button" data-copy="moal69107@hbku.edu.qa" data-target="home-email">Copy</button></dd>
+            <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/beshr-alsioufy" target="_blank" rel="noopener">linkedin.com/in/beshr-alsioufy</a></dd>
+            <dt>Based in</dt><dd>Doha, Qatar</dd>
+          </dl>
+          <div class="actions">
+            <a class="btn solid" href="#projects">View projects</a>
+            <a class="btn" href="#resume">Résumé</a>
+            <a class="btn" href="https://www.linkedin.com/in/beshr-alsioufy" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <section class="home-block" aria-labelledby="hp-h">
+        <div class="block-head"><h2 id="hp-h">Projects</h2><a href="#projects">See all</a></div>
+        <ul class="tiles strip">
+<li class="tile-item">
+  <a class="tile-link" href="#resume" style="--c:var(--lilac); --i:0">
+    <span class="tile" data-tile="resume"><span class="icon-wrap"><svg class="cube" viewBox="25 45 150 150" role="img" aria-label="Cube with a résumé page on its face" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="100,120 154,89 154,151 100,182" fill="currentColor" stroke="none"/>
+<g transform="matrix(.54 .31 0 .62 46 89)"><path d="M22 12 H62 L78 28 V90 H22 Z M62 12 V28 H78" stroke-width="4.5" vector-effect="non-scaling-stroke"/>
+<path d="M32 44 H68 M32 58 H68 M32 72 H56" stroke-width="5" vector-effect="non-scaling-stroke"/></g>
+<g transform="matrix(.54 -.31 0 .62 100 120)"><path d="M24 36 H72 M24 52 H62" style="stroke:var(--c)" stroke-width="6" vector-effect="non-scaling-stroke"/></g>
+<g transform="matrix(.54 -.31 .54 .31 46 89)"></g>
+<path d="M100 120 L46 89 M100 120 L154 89 M100 120 V182" stroke-width="4"/>
+<polygon points="100,58 154,89 154,151 100,182 46,151 46,89" stroke-width="7"/>
+
+</svg></span></span>
+    <span class="cap"><span class="cap-title">Résumé / CV</span><span class="cap-sub">Targeted for a software internship</span></span>
+  </a>
+</li><li class="tile-item">
+  <a class="tile-link" href="#mechanism" style="--c:var(--sky); --i:1">
+    <span class="tile" data-tile="mechanism"><span class="icon-wrap"><svg class="cube" viewBox="25 45 150 150" role="img" aria-label="Cube with a microSD card on its face" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="100,120 154,89 154,151 100,182" fill="currentColor" stroke="none"/>
+<g transform="matrix(.54 .31 0 .62 46 89)"><path d="M33 12 H80 V88 H20 V25 Z" stroke-width="4.5" vector-effect="non-scaling-stroke"/>
+<g fill="currentColor" stroke="none"><rect x="25" y="28" width="5" height="9"/><rect x="34" y="18" width="5" height="19"/><rect x="43" y="18" width="5" height="19"/><rect x="52" y="18" width="5" height="19"/><rect x="61" y="18" width="5" height="19"/><rect x="70" y="18" width="5" height="19"/></g></g>
+<g transform="matrix(.54 -.31 0 .62 100 120)"></g>
+<g transform="matrix(.54 -.31 .54 .31 46 89)"></g>
+<path d="M100 120 L46 89 M100 120 L154 89 M100 120 V182" stroke-width="4"/>
+<polygon points="100,58 154,89 154,151 100,182 46,151 46,89" stroke-width="7"/>
+
+</svg></span></span>
+    <span class="cap"><span class="cap-title">Mechanism Description</span><span class="cap-sub">MicroSD cards</span></span>
+  </a>
+</li><li class="tile-item">
+  <a class="tile-link" href="#instructions" style="--c:var(--coral); --i:2">
+    <span class="tile" data-tile="instructions"><span class="icon-wrap"><svg class="cube" viewBox="25 45 150 150" role="img" aria-label="Cube with a Git branch and a terminal prompt" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="100,120 154,89 154,151 100,182" fill="currentColor" stroke="none"/>
+<g transform="matrix(.54 .31 0 .62 46 89)"><path d="M30 14 V86 M30 32 C30 50 66 40 66 62" stroke-width="4.5" vector-effect="non-scaling-stroke"/>
+<g fill="currentColor" stroke="none"><circle cx="30" cy="20" r="7"/><circle cx="30" cy="50" r="7"/><circle cx="30" cy="80" r="7"/></g>
+<circle cx="66" cy="70" r="7.5" style="fill:var(--c)" stroke-width="4" vector-effect="non-scaling-stroke"/></g>
+<g transform="matrix(.54 -.31 0 .62 100 120)"><polyline points="22,34 42,48 22,62" style="stroke:var(--c)" stroke-width="6" vector-effect="non-scaling-stroke"/><path d="M50 66 H76" style="stroke:var(--c)" stroke-width="6" vector-effect="non-scaling-stroke"/></g>
+<g transform="matrix(.54 -.31 .54 .31 46 89)"></g>
+<path d="M100 120 L46 89 M100 120 L154 89 M100 120 V182" stroke-width="4"/>
+<polygon points="100,58 154,89 154,151 100,182 46,151 46,89" stroke-width="7"/>
+
+</svg></span></span>
+    <span class="cap"><span class="cap-title">Written Instructions</span><span class="cap-sub">Initializing a Git repository</span></span>
+  </a>
+</li><li class="tile-item">
+  <a class="tile-link" href="#video" style="--c:var(--sand); --i:3">
+    <span class="tile" data-tile="video"><span class="icon-wrap"><svg class="cube" viewBox="25 45 150 150" role="img" aria-label="Cube with an AND gate symbol and a play button" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="100,120 154,89 154,151 100,182" fill="currentColor" stroke="none"/>
+<g transform="matrix(.54 .31 0 .62 46 89)"><path d="M28 28 H50 A22 22 0 0 1 50 72 H28 Z M10 40 H28 M10 60 H28 M72 50 H90" stroke-width="5" vector-effect="non-scaling-stroke"/></g>
+<g transform="matrix(.54 -.31 0 .62 100 120)"><polygon points="32,28 72,50 32,72" style="fill:var(--c)" stroke="none"/></g>
+<g transform="matrix(.54 -.31 .54 .31 46 89)"></g>
+<path d="M100 120 L46 89 M100 120 L154 89 M100 120 V182" stroke-width="4"/>
+<polygon points="100,58 154,89 154,151 100,182 46,151 46,89" stroke-width="7"/>
+
+</svg></span></span>
+    <span class="cap"><span class="cap-title">Instructional Video</span><span class="cap-sub">An AND gate on an Arduino Uno</span></span>
+  </a>
+</li><li class="tile-item">
+  <a class="tile-link" href="#proposal" style="--c:var(--sea); --i:4">
+    <span class="tile" data-tile="proposal"><span class="icon-wrap"><svg class="cube" viewBox="25 23 150 150" role="img" aria-label="Open cube with an arrow rising out of it" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="100,120 154,89 154,151 100,182" fill="currentColor" stroke="none"/>
+<g transform="matrix(.54 .31 0 .62 46 89)"></g>
+<g transform="matrix(.54 -.31 0 .62 100 120)"></g>
+<g transform="matrix(.54 -.31 .54 .31 46 89)"><rect x="22" y="22" width="56" height="56" fill="currentColor" stroke="none"/></g>
+<path d="M100 120 L46 89 M100 120 L154 89 M100 120 V182" stroke-width="4"/>
+<polygon points="100,58 154,89 154,151 100,182 46,151 46,89" stroke-width="7"/>
+<path d="M100 92 V16" stroke-width="8"/><polyline points="80,36 100,14 120,36" stroke-width="8"/>
+</svg></span></span>
+    <span class="cap"><span class="cap-title">Innovation Proposal</span><span class="cap-sub">Q-Trace, team of five</span></span>
+  </a>
+</li><li class="tile-item">
+  <a class="tile-link" href="#events" style="--c:var(--pistachio); --i:5">
+    <span class="tile" data-tile="events"><span class="icon-wrap"><svg class="cube" viewBox="25 16 150 150" role="img" aria-label="Cube used as a podium with a microphone" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="100,120 154,89 154,151 100,182" fill="currentColor" stroke="none"/>
+<g transform="matrix(.54 .31 0 .62 46 89)"></g>
+<g transform="matrix(.54 -.31 0 .62 100 120)"></g>
+<g transform="matrix(.54 -.31 .54 .31 46 89)"><circle cx="50" cy="50" r="17" fill="currentColor" stroke="none"/></g>
+<path d="M100 120 L46 89 M100 120 L154 89 M100 120 V182" stroke-width="4"/>
+<polygon points="100,58 154,89 154,151 100,182 46,151 46,89" stroke-width="7"/>
+<path d="M100 89 V44" stroke-width="6"/><path d="M80 22 Q80 46 100 46 Q120 46 120 22" stroke-width="5"/>
+<rect x="88" y="-4" width="24" height="38" rx="12" fill="currentColor" stroke="none"/>
+<path d="M93 6 H107 M93 14 H107 M93 22 H107" style="stroke:var(--c)" stroke-width="3"/>
+</svg></span></span>
+    <span class="cap"><span class="cap-title">Events</span><span class="cap-sub">Agentic AI and public governance</span></span>
+  </a>
+</li>
+        </ul>
+      </section>
+
+      <section class="home-block" aria-labelledby="cw-h">
+        <div class="block-head"><h2 id="cw-h">Coursework</h2><span>Fall 2026</span></div>
+        <ul class="courses"><li style="--c:var(--sky)"><span class="sq"></span><span class="code">ENG 220</span><span class="ct">Technical writing and communication projects</span></li><li style="--c:var(--coral)"><span class="sq"></span><span class="code">CPEN 213</span><span class="ct">Introduction to Computer Systems</span></li><li style="--c:var(--sand)"><span class="sq"></span><span class="code">CPEN 217</span><span class="ct">Probability Theory and Random Processes</span></li><li style="--c:var(--sea)"><span class="sq"></span><span class="code">ECEN 314</span><span class="ct">Signals and Systems</span></li><li style="--c:var(--lilac)"><span class="sq"></span><span class="code">ECEN 325</span><span class="ct">Electronics</span></li></ul>
+      </section>
+    </section>
+
+    <section class="page" data-page="projects" aria-labelledby="pr-h" hidden>
+      <h2 class="sec-head" id="pr-h">Projects</h2>
+      <p class="sec-lead">Final versions of my ENG&nbsp;220 assignments, each with an introduction to the assignment and a reflection, plus an event from this semester. Select a square to open one.</p>
+      <ul class="tiles grid">
+<li class="tile-item">
+  <a class="tile-link" href="#resume" style="--c:var(--lilac); --i:0">
+    <span class="tile" data-tile="resume"><span class="icon-wrap"><svg class="cube" viewBox="25 45 150 150" role="img" aria-label="Cube with a résumé page on its face" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="100,120 154,89 154,151 100,182" fill="currentColor" stroke="none"/>
+<g transform="matrix(.54 .31 0 .62 46 89)"><path d="M22 12 H62 L78 28 V90 H22 Z M62 12 V28 H78" stroke-width="4.5" vector-effect="non-scaling-stroke"/>
+<path d="M32 44 H68 M32 58 H68 M32 72 H56" stroke-width="5" vector-effect="non-scaling-stroke"/></g>
+<g transform="matrix(.54 -.31 0 .62 100 120)"><path d="M24 36 H72 M24 52 H62" style="stroke:var(--c)" stroke-width="6" vector-effect="non-scaling-stroke"/></g>
+<g transform="matrix(.54 -.31 .54 .31 46 89)"></g>
+<path d="M100 120 L46 89 M100 120 L154 89 M100 120 V182" stroke-width="4"/>
+<polygon points="100,58 154,89 154,151 100,182 46,151 46,89" stroke-width="7"/>
+
+</svg></span></span>
+    <span class="cap"><span class="cap-title">Résumé / CV</span><span class="cap-sub">Targeted for a software internship</span></span>
+  </a>
+</li><li class="tile-item">
+  <a class="tile-link" href="#mechanism" style="--c:var(--sky); --i:1">
+    <span class="tile" data-tile="mechanism"><span class="icon-wrap"><svg class="cube" viewBox="25 45 150 150" role="img" aria-label="Cube with a microSD card on its face" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="100,120 154,89 154,151 100,182" fill="currentColor" stroke="none"/>
+<g transform="matrix(.54 .31 0 .62 46 89)"><path d="M33 12 H80 V88 H20 V25 Z" stroke-width="4.5" vector-effect="non-scaling-stroke"/>
+<g fill="currentColor" stroke="none"><rect x="25" y="28" width="5" height="9"/><rect x="34" y="18" width="5" height="19"/><rect x="43" y="18" width="5" height="19"/><rect x="52" y="18" width="5" height="19"/><rect x="61" y="18" width="5" height="19"/><rect x="70" y="18" width="5" height="19"/></g></g>
+<g transform="matrix(.54 -.31 0 .62 100 120)"></g>
+<g transform="matrix(.54 -.31 .54 .31 46 89)"></g>
+<path d="M100 120 L46 89 M100 120 L154 89 M100 120 V182" stroke-width="4"/>
+<polygon points="100,58 154,89 154,151 100,182 46,151 46,89" stroke-width="7"/>
+
+</svg></span></span>
+    <span class="cap"><span class="cap-title">Mechanism Description</span><span class="cap-sub">MicroSD cards</span></span>
+  </a>
+</li><li class="tile-item">
+  <a class="tile-link" href="#instructions" style="--c:var(--coral); --i:2">
+    <span class="tile" data-tile="instructions"><span class="icon-wrap"><svg class="cube" viewBox="25 45 150 150" role="img" aria-label="Cube with a Git branch and a terminal prompt" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="100,120 154,89 154,151 100,182" fill="currentColor" stroke="none"/>
+<g transform="matrix(.54 .31 0 .62 46 89)"><path d="M30 14 V86 M30 32 C30 50 66 40 66 62" stroke-width="4.5" vector-effect="non-scaling-stroke"/>
+<g fill="currentColor" stroke="none"><circle cx="30" cy="20" r="7"/><circle cx="30" cy="50" r="7"/><circle cx="30" cy="80" r="7"/></g>
+<circle cx="66" cy="70" r="7.5" style="fill:var(--c)" stroke-width="4" vector-effect="non-scaling-stroke"/></g>
+<g transform="matrix(.54 -.31 0 .62 100 120)"><polyline points="22,34 42,48 22,62" style="stroke:var(--c)" stroke-width="6" vector-effect="non-scaling-stroke"/><path d="M50 66 H76" style="stroke:var(--c)" stroke-width="6" vector-effect="non-scaling-stroke"/></g>
+<g transform="matrix(.54 -.31 .54 .31 46 89)"></g>
+<path d="M100 120 L46 89 M100 120 L154 89 M100 120 V182" stroke-width="4"/>
+<polygon points="100,58 154,89 154,151 100,182 46,151 46,89" stroke-width="7"/>
+
+</svg></span></span>
+    <span class="cap"><span class="cap-title">Written Instructions</span><span class="cap-sub">Initializing a Git repository</span></span>
+  </a>
+</li><li class="tile-item">
+  <a class="tile-link" href="#video" style="--c:var(--sand); --i:3">
+    <span class="tile" data-tile="video"><span class="icon-wrap"><svg class="cube" viewBox="25 45 150 150" role="img" aria-label="Cube with an AND gate symbol and a play button" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="100,120 154,89 154,151 100,182" fill="currentColor" stroke="none"/>
+<g transform="matrix(.54 .31 0 .62 46 89)"><path d="M28 28 H50 A22 22 0 0 1 50 72 H28 Z M10 40 H28 M10 60 H28 M72 50 H90" stroke-width="5" vector-effect="non-scaling-stroke"/></g>
+<g transform="matrix(.54 -.31 0 .62 100 120)"><polygon points="32,28 72,50 32,72" style="fill:var(--c)" stroke="none"/></g>
+<g transform="matrix(.54 -.31 .54 .31 46 89)"></g>
+<path d="M100 120 L46 89 M100 120 L154 89 M100 120 V182" stroke-width="4"/>
+<polygon points="100,58 154,89 154,151 100,182 46,151 46,89" stroke-width="7"/>
+
+</svg></span></span>
+    <span class="cap"><span class="cap-title">Instructional Video</span><span class="cap-sub">An AND gate on an Arduino Uno</span></span>
+  </a>
+</li><li class="tile-item">
+  <a class="tile-link" href="#proposal" style="--c:var(--sea); --i:4">
+    <span class="tile" data-tile="proposal"><span class="icon-wrap"><svg class="cube" viewBox="25 23 150 150" role="img" aria-label="Open cube with an arrow rising out of it" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="100,120 154,89 154,151 100,182" fill="currentColor" stroke="none"/>
+<g transform="matrix(.54 .31 0 .62 46 89)"></g>
+<g transform="matrix(.54 -.31 0 .62 100 120)"></g>
+<g transform="matrix(.54 -.31 .54 .31 46 89)"><rect x="22" y="22" width="56" height="56" fill="currentColor" stroke="none"/></g>
+<path d="M100 120 L46 89 M100 120 L154 89 M100 120 V182" stroke-width="4"/>
+<polygon points="100,58 154,89 154,151 100,182 46,151 46,89" stroke-width="7"/>
+<path d="M100 92 V16" stroke-width="8"/><polyline points="80,36 100,14 120,36" stroke-width="8"/>
+</svg></span></span>
+    <span class="cap"><span class="cap-title">Innovation Proposal</span><span class="cap-sub">Q-Trace, team of five</span></span>
+  </a>
+</li><li class="tile-item">
+  <a class="tile-link" href="#events" style="--c:var(--pistachio); --i:5">
+    <span class="tile" data-tile="events"><span class="icon-wrap"><svg class="cube" viewBox="25 16 150 150" role="img" aria-label="Cube used as a podium with a microphone" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="100,120 154,89 154,151 100,182" fill="currentColor" stroke="none"/>
+<g transform="matrix(.54 .31 0 .62 46 89)"></g>
+<g transform="matrix(.54 -.31 0 .62 100 120)"></g>
+<g transform="matrix(.54 -.31 .54 .31 46 89)"><circle cx="50" cy="50" r="17" fill="currentColor" stroke="none"/></g>
+<path d="M100 120 L46 89 M100 120 L154 89 M100 120 V182" stroke-width="4"/>
+<polygon points="100,58 154,89 154,151 100,182 46,151 46,89" stroke-width="7"/>
+<path d="M100 89 V44" stroke-width="6"/><path d="M80 22 Q80 46 100 46 Q120 46 120 22" stroke-width="5"/>
+<rect x="88" y="-4" width="24" height="38" rx="12" fill="currentColor" stroke="none"/>
+<path d="M93 6 H107 M93 14 H107 M93 22 H107" style="stroke:var(--c)" stroke-width="3"/>
+</svg></span></span>
+    <span class="cap"><span class="cap-title">Events</span><span class="cap-sub">Agentic AI and public governance</span></span>
+  </a>
+</li>
+      </ul>
+    </section>
+
+    <section class="page" data-page="resume" style="--c:var(--lilac)" aria-labelledby="rs-h" hidden>
+      <div class="band short" data-band="resume"><svg class="cube" viewBox="25 45 150 150" role="img" aria-label="Cube with a résumé page on its face" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="100,120 154,89 154,151 100,182" fill="currentColor" stroke="none"/>
+<g transform="matrix(.54 .31 0 .62 46 89)"><path d="M22 12 H62 L78 28 V90 H22 Z M62 12 V28 H78" stroke-width="4.5" vector-effect="non-scaling-stroke"/>
+<path d="M32 44 H68 M32 58 H68 M32 72 H56" stroke-width="5" vector-effect="non-scaling-stroke"/></g>
+<g transform="matrix(.54 -.31 0 .62 100 120)"><path d="M24 36 H72 M24 52 H62" style="stroke:var(--c)" stroke-width="6" vector-effect="non-scaling-stroke"/></g>
+<g transform="matrix(.54 -.31 .54 .31 46 89)"></g>
+<path d="M100 120 L46 89 M100 120 L154 89 M100 120 V182" stroke-width="4"/>
+<polygon points="100,58 154,89 154,151 100,182 46,151 46,89" stroke-width="7"/>
+
+</svg></div>
+      <header class="p-head">
+        <h2 class="p-title" id="rs-h">Résumé</h2>
+        <p class="p-sub">Mohamad Beshr Alsioufy</p>
+        <p class="p-meta">moal69107@hbku.edu.qa &nbsp;|&nbsp; Doha, Qatar</p>
+      </header>
+      <section class="asg" aria-label="About this assignment">
+  <div><h3>The assignment</h3><p>Write a targeted résumé and cover letter for a real internship posting, then reflect on how AI was used in revising them. My résumé is tailored to a software engineering internship in Doha.</p></div>
+  <div><h3>Skills it shows</h3><ul class="skills-list"><li>Audience analysis</li><li>Results-first bullet points</li><li>Consistent formatting</li><li>Honest representation of team work</li><li>Critical use of AI</li></ul></div>
+</section>
+      <div class="resume">
+<section class="r-sec" style="--c:var(--sky)"><h3 class="r-head"><span class="sq"></span>Education</h3><div class="entry"><p class="date">Expected May 2028</p><div class="entry-main"><h4>B.S. in Computer Engineering (Honors)</h4><p class="org">Hamad Bin Khalifa University, College of Science and Engineering | Doha, Qatar</p></div></div></section>
+<section class="r-sec" style="--c:var(--coral)"><h3 class="r-head"><span class="sq"></span>Research</h3><div class="entry"><p class="date">2025</p><div class="entry-main"><h4>NLP Benchmarking &amp; Model Evaluation</h4><p class="org">Sina Labs, Birzeit University</p><ul><li>Benchmarked NeoAraBERT on 16 tasks and 10 models (~150 runs) on H200 GPUs, reproducing within 0.05.</li><li>Built a fault-tolerant SLURM pipeline, fixing CUDA/PyTorch conflicts and adding evaluation metrics.</li><li>Identified a ~6-point NER score discrepancy and a dialect-vs-MSA specialization trade-off across 15 tasks.</li></ul></div></div><div class="entry"><p class="date">2025</p><div class="entry-main"><h4>Gradient-Based Neural Network Pruning</h4><p class="org">Hamad Bin Khalifa University, Qatar Foundation</p><ul><li>Developed gradient-based weight pruning from the monotonicity and smoothness of gradient trajectories.</li><li>Designed an O(T)-time, constant-memory algorithm from incremental gradient statistics and curvature.</li><li>Implemented neuron-level structured pruning when &ge;80% of a neuron&rsquo;s weights were pruned.</li></ul></div></div><div class="entry"><p class="date">2024&ndash;2025</p><div class="entry-main"><h4>Speech &amp; Argument Mining</h4><p class="org">QatarDebate Center, Qatar Foundation</p><ul><li>Managed and preprocessed large Arabic debate datasets for computational modeling and analysis.</li><li>Converted 200+ hours of debate audio into research-ready text with 95%+ accuracy.</li></ul></div></div></section>
+<section class="r-sec" style="--c:var(--sand)"><h3 class="r-head"><span class="sq"></span>Experience</h3><div class="entry"><p class="date">Sep 2024&ndash;Present</p><div class="entry-main"><h4>Admin Assistant, Health and Counselling Center</h4><p class="org">Hamad Bin Khalifa University, Qatar Foundation | Part-time</p><ul><li>Co-launched Enta Bikhair, an AI-powered mental health screening tool used by 500+ students at HBKU.</li><li>Worked across the stack (UI/UX, database, backend) on a tool piloted for expansion across the GCC.</li><li>Coordinated logistics and outreach for 10+ wellness initiatives, managing data collection and reporting.</li></ul></div></div><div class="entry"><p class="date">Jun&ndash;Aug 2025</p><div class="entry-main"><h4>Operations Assistant, Documentation Systems</h4><p class="org">CamelCode Academy | Part-time</p><ul><li>Redesigned and managed the internal documentation system to improve accessibility and collaboration.</li><li>Implemented structured processes for archiving and retrieving information across the team.</li></ul></div></div><div class="entry"><p class="date">Jan 2024&ndash;Apr 2025</p><div class="entry-main"><h4>Program and Events Coordinator</h4><p class="org">Qatar Debate Center, Qatar Foundation | Part-time</p><ul><li>Coordinated 5+ international conferences and debate events, handling logistics and program flow.</li><li>Managed documentation and reporting for events and programs to support evaluation and planning.</li></ul></div></div></section>
+<section class="r-sec" style="--c:var(--sea)"><h3 class="r-head"><span class="sq"></span>Leadership</h3><div class="entry"><p class="date">Feb 2024&ndash;Present</p><div class="entry-main"><h4>Hub Coordinator</h4><p class="org">Alsharq Youth Network</p><ul><li>Organized educational events, roundtables, and workshops on youth empowerment and civic engagement.</li></ul></div></div><div class="entry"><p class="date">Sep 2024&ndash;Mar 2025</p><div class="entry-main"><h4>President, Arabic Debate Club</h4><p class="org">Hamad Bin Khalifa University</p><ul><li>Organized inter-university tournaments and coached members for national championships.</li></ul></div></div><div class="entry"><p class="date">Jan&ndash;Mar 2025</p><div class="entry-main"><h4>Treasurer, Leadership Experience Club</h4><p class="org">Texas A&amp;M University</p><ul><li>Managed budgets for TEDx, professional workshops, and student initiatives.</li></ul></div></div></section>
+<section class="r-sec" style="--c:var(--lilac)"><h3 class="r-head"><span class="sq"></span>Awards</h3><div class="entry"><p class="date">May 2025</p><div class="entry-main"><h4>President&rsquo;s List &amp; Dean&rsquo;s List</h4><p class="org">Academic excellence, Hamad Bin Khalifa University</p></div></div><div class="entry"><p class="date">Mar 2025</p><div class="entry-main"><h4>3rd Best Speaker Award</h4><p class="org">National Universities Debating Championship</p></div></div><div class="entry"><p class="date">Jan 2025</p><div class="entry-main"><h4>Woqood Scholarship</h4><p class="org">$10,000 awarded in recognition of academic excellence</p></div></div><div class="entry"><p class="date">Jun 2024</p><div class="entry-main"><h4>National Ranking</h4><p class="org">7th nationwide, Technology Track (high school)</p></div></div></section>
+<section class="r-sec" style="--c:var(--pistachio)"><h3 class="r-head"><span class="sq"></span>Skills</h3><div class="entry"><p class="date">Programming</p><div class="entry-main"><p class="skill-v">Python, SQL, C</p></div></div><div class="entry"><p class="date">Tools &amp; frameworks</p><div class="entry-main"><p class="skill-v">PyTorch, TensorFlow, Pandas, NumPy, MATLAB, R, Power BI, Git, Linux, SLURM (HPC), CUDA</p></div></div><div class="entry"><p class="date">Languages</p><div class="entry-main"><p class="skill-v">Arabic (native), English (advanced)</p></div></div></section>
+      </div>
+      <div class="prose">
+<section class="reflection"><h3>Reflection</h3><div class="rf"><h4>AI-assisted writing reflection</h4><p>I drafted both documents myself first, the cover letter by hand, and then used an AI assistant for revision. I asked it to sharpen my CV for a software engineering audience, which is where it helped most: it rewrote my bullet points to lead with what I built rather than what I was involved in.</p><p>Its first attempt at the cover letter was generic. It produced phrases like &ldquo;passionate about innovative solutions&rdquo; and called Applab a &ldquo;perfect fit&rdquo; without saying why, the same weakness my handwritten draft had. I cut those lines and replaced them with specifics: the parts of Enta Bikhair I actually built, and the benchmarking work I ran at Sina Labs. I also corrected a suggestion that made me sound like the sole developer of the screening tool, since it was team work, and removed skills it inferred that I do not use. AI was useful for structure and concision.</p></div></section>
+      </div>
+      <div class="r-foot"><a class="btn" href="https://www.linkedin.com/in/beshr-alsioufy" target="_blank" rel="noopener">More on LinkedIn</a></div>
+      <nav class="p-nav" aria-label="More projects">
+    <a href="#events" class="p-prev"><span>Previous</span>Events</a>
+    <a href="#projects" class="p-all">All projects</a>
+    <a href="#mechanism" class="p-next"><span>Next</span>Mechanism Description</a>
+  </nav>
+    </section>
+
+<section class="page" data-page="reflections" style="--c:var(--apricot)" aria-labelledby="rf-h" hidden>
+  <div class="band short" data-band="reflections"><svg class="cube" viewBox="25 45 150 150" role="img" aria-label="Cube with a speech bubble and a spark" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="100,120 154,89 154,151 100,182" fill="currentColor" stroke="none"/>
+<g transform="matrix(.54 .31 0 .62 46 89)"><path d="M16 18 H84 V64 H44 L28 80 V64 H16 Z" stroke-width="4.5" vector-effect="non-scaling-stroke"/>
+<path d="M28 34 H72 M28 48 H60" stroke-width="5" vector-effect="non-scaling-stroke"/></g>
+<g transform="matrix(.54 -.31 0 .62 100 120)"><path d="M50 20 Q54 46 80 50 Q54 54 50 80 Q46 54 20 50 Q46 46 50 20 Z" style="fill:var(--c)" stroke="none"/></g>
+<g transform="matrix(.54 -.31 .54 .31 46 89)"></g>
+<path d="M100 120 L46 89 M100 120 L154 89 M100 120 V182" stroke-width="4"/>
+<polygon points="100,58 154,89 154,151 100,182 46,151 46,89" stroke-width="7"/>
+
+</svg></div>
+  <header class="p-head">
+    <h2 class="p-title" id="rf-h">Reflections</h2>
+    <p class="p-sub">How I used AI and what changed in my writing</p>
+    <p class="p-meta">ENG 220 | Fall 2026</p>
+  </header>
+  <div class="prose widep">
+    <p>ENG&nbsp;220 asked me to use AI openly and critically. This page brings together how I used it across my assignments, what I kept and what I rejected. Each project page also has its own reflection.</p>
+
+    <h3>AI at a glance</h3>
+    <div class="ai-table-wrap">
+      <table class="ai-table">
+        <thead><tr><th scope="col">Assignment</th><th scope="col">How AI was used</th><th scope="col">What I kept</th><th scope="col">What I checked, changed or rejected</th></tr></thead>
+        <tbody><tr style="--c:var(--lilac)"><td><a href="#resume"><span class="sq"></span>Résumé / CV and cover letter</a></td><td>Revision, after I wrote my own drafts</td><td>Bullet points rewritten to lead with what I built</td><td>Cut generic phrases, corrected an overclaim that I was the sole developer of a team project, and removed skills it inferred that I don&rsquo;t use</td></tr><tr style="--c:var(--sky)"><td><a href="#mechanism"><span class="sq"></span>Mechanism description</a></td><td>Generated the labeled figure; corrected grammar and punctuation</td><td>The figure and the grammar fixes</td><td>Disclosed both uses in an AI acknowledgment</td></tr><tr style="--c:var(--sea)"><td><a href="#proposal"><span class="sq"></span>Innovation proposal (team)</a></td><td>Drafting help, proofreading and minor wording</td><td>Wording and proofreading suggestions</td><td>The team reviewed every source, technical claim and final decision</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>How I use AI now</h3>
+    <ul class="learn">
+      <li><strong>I draft first.</strong> I write my own version before asking AI for anything, so the ideas and structure are mine and AI works on clarity and concision.</li>
+      <li><strong>I treat output as a suggestion.</strong> AI&rsquo;s first attempts were often generic, and once it overstated my role in a team project. I keep only what I can stand behind.</li>
+      <li><strong>I check claims against sources.</strong> A fluent sentence is not evidence. In the Q-Trace proposal, sources and technical claims were checked by the team, not taken from an AI summary.</li>
+      <li><strong>I disclose it.</strong> Every assignment where I used AI says how, so readers can judge the work fairly.</li>
+    </ul>
+    <p>Across the semester, AI was most useful for structure and concision, which is what I wrote in my résumé reflection, and least reliable on facts about me and my work. Those facts are mine to check.</p>
+
+  </div>
+</section>
+
+    <section class="page" data-page="contact" style="--c:var(--rose)" aria-labelledby="ct-h" hidden>
+      <div class="band short"><svg class="cube" viewBox="25 45 150 150" role="img" aria-label="Cube with an envelope on its face" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="100,120 154,89 154,151 100,182" fill="currentColor" stroke="none"/>
+<g transform="matrix(.54 .31 0 .62 46 89)"><rect x="14" y="26" width="72" height="50" stroke-width="5" vector-effect="non-scaling-stroke"/><polyline points="14,26 50,54 86,26" stroke-width="5" vector-effect="non-scaling-stroke"/></g>
+<g transform="matrix(.54 -.31 0 .62 100 120)"><circle cx="48" cy="50" r="13" style="stroke:var(--c)" stroke-width="5" vector-effect="non-scaling-stroke"/><path d="M61 50 V58 Q61 66 70 64" style="stroke:var(--c)" stroke-width="5" vector-effect="non-scaling-stroke"/></g>
+<g transform="matrix(.54 -.31 .54 .31 46 89)"></g>
+<path d="M100 120 L46 89 M100 120 L154 89 M100 120 V182" stroke-width="4"/>
+<polygon points="100,58 154,89 154,151 100,182 46,151 46,89" stroke-width="7"/>
+
+</svg></div>
+      <header class="p-head">
+        <h2 class="p-title" id="ct-h">Contact</h2>
+        <p class="p-sub">The fastest way to reach me is email.</p>
+      </header>
+      <div class="contact-body">
+        <span class="email" id="contact-email">moal69107@hbku.edu.qa</span>
+        <div class="actions">
+          <button class="btn solid" type="button" data-copy="moal69107@hbku.edu.qa" data-target="contact-email">Copy email</button>
+          <a class="btn" href="https://www.linkedin.com/in/beshr-alsioufy" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <div class="contact-grid">
+          <div style="--c:var(--sky)"><h3>Email</h3><p>moal69107@hbku.edu.qa</p></div>
+          <div style="--c:var(--sand)"><h3>LinkedIn</h3><p><a href="https://www.linkedin.com/in/beshr-alsioufy" target="_blank" rel="noopener">linkedin.com/in/beshr-alsioufy</a></p></div>
+          <div style="--c:var(--sea)"><h3>Based in</h3><p>Doha, Qatar</p></div>
+        </div>
+      </div>
+    </section>
+
+<section class="page project" data-page="mechanism" data-tab="projects" style="--c:var(--sky)" hidden>
+  <a class="back" href="#projects">All projects</a>
+  <div class="band" data-band="mechanism"><svg class="cube" viewBox="25 45 150 150" role="img" aria-label="Cube with a microSD card on its face" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="100,120 154,89 154,151 100,182" fill="currentColor" stroke="none"/>
+<g transform="matrix(.54 .31 0 .62 46 89)"><path d="M33 12 H80 V88 H20 V25 Z" stroke-width="4.5" vector-effect="non-scaling-stroke"/>
+<g fill="currentColor" stroke="none"><rect x="25" y="28" width="5" height="9"/><rect x="34" y="18" width="5" height="19"/><rect x="43" y="18" width="5" height="19"/><rect x="52" y="18" width="5" height="19"/><rect x="61" y="18" width="5" height="19"/><rect x="70" y="18" width="5" height="19"/></g></g>
+<g transform="matrix(.54 -.31 0 .62 100 120)"></g>
+<g transform="matrix(.54 -.31 .54 .31 46 89)"></g>
+<path d="M100 120 L46 89 M100 120 L154 89 M100 120 V182" stroke-width="4"/>
+<polygon points="100,58 154,89 154,151 100,182 46,151 46,89" stroke-width="7"/>
+
+</svg></div>
+  <header class="p-head">
+    <h2 class="p-title">Mechanism Description</h2>
+    <p class="p-sub">MicroSD cards</p>
+    <p class="p-meta">ENG 220 | Individual | Fall 2026</p>
+  </header>
+  <section class="asg" aria-label="About this assignment">
+  <div><h3>The assignment</h3><p>Describe a mechanism for a non-expert reader: what it is, its main parts, and how they work together, supported by a labeled figure.</p></div>
+  <div><h3>Skills it shows</h3><ul class="skills-list"><li>Technical description</li><li>Part-by-part organization</li><li>Precise measurements and terms</li><li>Integrating a figure with text</li><li>AI disclosure</li></ul></div>
+</section>
+  <div class="prose">
+
+<p>MicroSD cards are small chips used to read and write data on electronic devices, such as laptops, cameras, and phones. They are mainly made out of plastic, with a small amount of metal, and they come in different colors and sizes. A microSD card is very small, only about 15&nbsp;mm long, 11&nbsp;mm wide, and 1&nbsp;mm thick. It has four main parts: the index corner notch, the plastic casing, the gold contacts, and the write-protect switch, as shown in Figure&nbsp;1.</p>
+<figure class="fig">
+  <img src="mechanism-figure.jpg" width="1151" height="666" loading="lazy" alt="Diagram of a memory card with four labeled parts: index corner notch at top left, gold contacts along the top, write-protect switch on the right side, and the plastic casing.">
+  <figcaption>Figure 1. Labeled parts of the card</figcaption>
+</figure>
+<h3>Index corner notch</h3>
+<p>The index corner notch is located on the top left corner of the microSD card. Its main purpose is to help users insert the card in the correct orientation. If we look at that corner in Figure&nbsp;1, we notice that the card is chipped, so if the user attempts to insert it the wrong way, the index corner notch will prevent them from doing so. This also makes sure the gold contacts line up with the device.</p>
+<h3>Gold contacts</h3>
+<p>The gold contacts hold the functionality of the device. They are the part responsible for communicating with electronic devices to store or transfer data. They are small, flat strips lined up in a row at the top of the card. When the card is inserted, these strips touch the pins inside the device's slot. They are made out of metal covered with a thin layer of gold.</p>
+<h3>Write-protect switch</h3>
+<p>The write-protect switch is a small slider on the right side of the card, and it has a very important function. When it is turned on (simply by sliding it down), it prevents the electronic device from writing data onto the card. The data can still be read, but nothing new can be saved and nothing can be deleted. It is mainly used for security reasons.</p>
+<h3>Plastic casing</h3>
+<p>Finally, we have the plastic casing, which holds all the other parts together. It covers the memory chip inside the card and protects it from dust, water, and damage. It makes it easier for the user to hold the card and use it, as it is made out of plastic, which is very durable. It is usually black, with a label on the front.</p>
+<h3>Conclusion</h3>
+<p>Overall, the microSD card is a very helpful tool used to read and write data in so many electronic devices. It is made out of very simple and easy-to-produce components, which makes it durable and user-friendly. All four parts work together: the casing protects the card, the notch guides it into the slot, the contacts move the data, and the switch keeps the data safe.</p>
+<aside class="ai-note"><strong>AI acknowledgment.</strong> AI was used to generate the image in Figure&nbsp;1 and to improve grammar and punctuation.</aside>
+
+<section class="reflection"><h3>Reflection</h3><div class="rf"><h4>Process</h4><p>I chose the microSD card because almost everyone has used one, but few people have looked at it closely. I organized the description part by part and kept the same order for each part: where it is, what it looks like, and what it does. Giving every section the same pattern made the document easier to follow.</p></div><div class="rf"><h4>AI use</h4><p>I used AI to generate the labeled figure and to correct grammar and punctuation, and I disclosed both in an AI acknowledgment. The figure showed me the main limit of AI images: a generator draws what a memory card usually looks like, not the exact card being described, so every label in an AI-made figure has to be checked against the real object before it goes into a technical document.</p></div><div class="rf"><h4>What I learned</h4><p>The skill this assignment built was writing for a reader who cannot hold the object. Instead of relying on &ldquo;you know what it looks like,&rdquo; I added dimensions, location words and a figure that the text refers to.</p></div></section>
+  </div>
+  <nav class="p-nav" aria-label="More projects">
+    <a href="#resume" class="p-prev"><span>Previous</span>Résumé / CV</a>
+    <a href="#projects" class="p-all">All projects</a>
+    <a href="#instructions" class="p-next"><span>Next</span>Written Instructions</a>
+  </nav>
+</section>
+<section class="page project" data-page="instructions" data-tab="projects" style="--c:var(--coral)" hidden>
+  <a class="back" href="#projects">All projects</a>
+  <div class="band" data-band="instructions"><svg class="cube" viewBox="25 45 150 150" role="img" aria-label="Cube with a Git branch and a terminal prompt" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="100,120 154,89 154,151 100,182" fill="currentColor" stroke="none"/>
+<g transform="matrix(.54 .31 0 .62 46 89)"><path d="M30 14 V86 M30 32 C30 50 66 40 66 62" stroke-width="4.5" vector-effect="non-scaling-stroke"/>
+<g fill="currentColor" stroke="none"><circle cx="30" cy="20" r="7"/><circle cx="30" cy="50" r="7"/><circle cx="30" cy="80" r="7"/></g>
+<circle cx="66" cy="70" r="7.5" style="fill:var(--c)" stroke-width="4" vector-effect="non-scaling-stroke"/></g>
+<g transform="matrix(.54 -.31 0 .62 100 120)"><polyline points="22,34 42,48 22,62" style="stroke:var(--c)" stroke-width="6" vector-effect="non-scaling-stroke"/><path d="M50 66 H76" style="stroke:var(--c)" stroke-width="6" vector-effect="non-scaling-stroke"/></g>
+<g transform="matrix(.54 -.31 .54 .31 46 89)"></g>
+<path d="M100 120 L46 89 M100 120 L154 89 M100 120 V182" stroke-width="4"/>
+<polygon points="100,58 154,89 154,151 100,182 46,151 46,89" stroke-width="7"/>
+
+</svg></div>
+  <header class="p-head">
+    <h2 class="p-title">Written Instructions</h2>
+    <p class="p-sub">Initializing a Git repository</p>
+    <p class="p-meta">ENG 220 | Individual | Five-step procedure</p>
+  </header>
+  <section class="asg" aria-label="About this assignment">
+  <div><h3>The assignment</h3><p>Write instructions that a defined audience can follow on their own: an introduction, what the reader needs, numbered steps, warnings at the right moments, and a conclusion.</p></div>
+  <div><h3>Skills it shows</h3><ul class="skills-list"><li>Audience analysis</li><li>Task sequencing</li><li>One action per step</li><li>Notes and cautions</li><li>Ways to check each result</li></ul></div>
+</section>
+  <div class="prose">
+
+<h3>Introduction</h3>
+<p>This procedure explains how to set up a Git repository for a programming project. Git is a version control tool that keeps a record of every change made to a project, so you can see what changed, go back to an older version, or share your work with teammates. Setting up a repository is the first thing to do before using Git on any project.</p>
+<p>These instructions are for students who have written code before but have not used Git. To complete this procedure, you need:</p>
+<ul class="needs">
+  <li>a computer with Git installed (free from git-scm.com)</li>
+  <li>a terminal (Git Bash on Windows or Terminal on Mac)</li>
+  <li>a project folder with at least one file in it</li>
+</ul>
+<h3>Procedure</h3>
+<ol class="steps">
+<li><h4><span class="step-n">1</span>Check that Git is installed</h4><p>Open the terminal, type <code>git --version</code> and press Enter. If Git is installed, a version number such as <code>git version 2.45.1</code> will appear. If you get an error saying the command is not recognized, install Git and then close and reopen the terminal.</p></li>
+<li><h4><span class="step-n">2</span>Set your name and email</h4><p>Git saves your name and email with every change you make. Type <code>git config --global user.name "Your Name"</code> and press Enter, then type <code>git config --global user.email "you@example.com"</code> and press Enter. Replace the text inside the quotes with your own name and email.</p><p class="callout note"><strong>Note:</strong> You only need to do this step once on each computer.</p></li>
+<li><h4><span class="step-n">3</span>Go to your project folder</h4><p>Use the <code>cd</code> command to move into your project folder, for example <code>cd Documents/my-project</code>. Type <code>ls</code> (or <code>dir</code> on Windows) to check that your project files are listed.</p><p class="callout caution"><strong>Caution:</strong> Make sure you are inside the project folder and not your Desktop or home folder. Otherwise, Git will try to track all of your personal files.</p></li>
+<li><h4><span class="step-n">4</span>Initialize the repository</h4><p>Type <code>git init</code> and press Enter. Git will reply with a message saying it initialized an empty Git repository. This creates a hidden folder called <code>.git</code> inside your project, which is where Git stores the project history.</p><p class="callout caution"><strong>Caution:</strong> Do not delete or edit the <code>.git</code> folder. Deleting it removes the entire history of the project.</p></li>
+<li><h4><span class="step-n">5</span>Save your first version</h4><p>Type <code>git add .</code> to select all the files in the folder, then type <code>git commit -m "First commit"</code> to save them. This saved version is called a commit. To confirm it worked, type <code>git log</code>. You should see your commit listed with your name, the date, and the message &ldquo;First commit.&rdquo;</p><p class="callout caution"><strong>Caution:</strong> Do not add files that contain passwords or private keys. Once they are committed, they stay in the project history even if you delete them later.</p></li>
+</ol>
+<h3>Conclusion</h3>
+<p>You have now set up a Git repository for your project. To complete the procedure, you checked that Git was installed, set your name and email, moved into the project folder, initialized the repository, and saved your first commit. From now on, you can repeat Step&nbsp;5 whenever you make changes you want to save.</p>
+
+<section class="reflection"><h3>Reflection</h3><div class="rf"><h4>Process</h4><p>I wrote for students who have written code but never used Git, so every step is one action with the exact command to type. At the key points I added a way to check the result (<code>git --version</code>, <code>ls</code> and <code>git log</code>), so a reader knows they are on track before moving on.</p></div><div class="rf"><h4>Placing the cautions</h4><p>I placed each caution directly before the step where the mistake happens, such as running <code>git init</code> in the wrong folder or committing a file that contains a password, instead of collecting warnings at the end where readers skip them.</p></div><div class="rf"><h4>What I learned</h4><p>Instructions are judged by whether someone else can follow them, not by how they read to the writer. Next time I would ask a classmate who has never used Git to follow the draft and revise any step where they stop.</p></div></section>
+  </div>
+  <nav class="p-nav" aria-label="More projects">
+    <a href="#mechanism" class="p-prev"><span>Previous</span>Mechanism Description</a>
+    <a href="#projects" class="p-all">All projects</a>
+    <a href="#video" class="p-next"><span>Next</span>Instructional Video</a>
+  </nav>
+</section>
+<section class="page project" data-page="video" data-tab="projects" style="--c:var(--sand)" hidden>
+  <a class="back" href="#projects">All projects</a>
+  <div class="band" data-band="video"><svg class="cube" viewBox="25 45 150 150" role="img" aria-label="Cube with an AND gate symbol and a play button" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="100,120 154,89 154,151 100,182" fill="currentColor" stroke="none"/>
+<g transform="matrix(.54 .31 0 .62 46 89)"><path d="M28 28 H50 A22 22 0 0 1 50 72 H28 Z M10 40 H28 M10 60 H28 M72 50 H90" stroke-width="5" vector-effect="non-scaling-stroke"/></g>
+<g transform="matrix(.54 -.31 0 .62 100 120)"><polygon points="32,28 72,50 32,72" style="fill:var(--c)" stroke="none"/></g>
+<g transform="matrix(.54 -.31 .54 .31 46 89)"></g>
+<path d="M100 120 L46 89 M100 120 L154 89 M100 120 V182" stroke-width="4"/>
+<polygon points="100,58 154,89 154,151 100,182 46,151 46,89" stroke-width="7"/>
+
+</svg></div>
+  <header class="p-head">
+    <h2 class="p-title">Instructional Video</h2>
+    <p class="p-sub">An AND gate on an Arduino Uno</p>
+    <p class="p-meta">ENG 220 | Pair project with Zain | 10 slides</p>
+  </header>
+  <section class="asg" aria-label="About this assignment">
+  <div><h3>The assignment</h3><p>Turn a technical procedure into a short instructional video or narrated slide presentation, with the visuals and the narration planned together. Completed in pairs.</p></div>
+  <div><h3>Skills it shows</h3><ul class="skills-list"><li>Visual design</li><li>Writing for the ear</li><li>Matching narration to visuals</li><li>Pair collaboration</li><li>Safety and troubleshooting</li></ul></div>
+</section>
+  <div class="prose">
+<p>Our instructional video shows how to build an AND gate with an Arduino Uno: two push buttons are the inputs, an LED is the output, and one line of code makes the decision. I made it with my ENG&nbsp;220 partner, Zain.</p>
+</div>
+<div class="wide"><div class="vid">
+  <iframe class="vid-frame" src="https://drive.google.com/file/d/1lMZJY5rpIBXzUigwmBbtpU0fQjlocwL-/preview" title="Instructional video: building an AND gate with an Arduino Uno" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+  <p class="vid-alt">Video not loading? <a href="https://drive.google.com/file/d/1lMZJY5rpIBXzUigwmBbtpU0fQjlocwL-/view?usp=sharing" target="_blank" rel="noopener">Watch it on Google Drive</a>.</p>
+</div></div>
+<div class="prose">
+<h3>Slides and narration</h3>
+<p>Below are the slides from the video with the narration we wrote for each one. Use the arrows, the thumbnails or your keyboard to move through them.</p>
+</div>
+<div class="wide"><div class="deck" data-deck data-label="Slide">
+  <div class="deck-stage" tabindex="0" aria-label="Slide viewer. Use the left and right arrow keys to move.">
+    <img class="deck-img" src="slides/and-gate-01.jpg" width="1600" height="900" alt="Slide 1: Building an AND Gate with Arduino Uno">
+  </div>
+  <div class="deck-bar">
+    <button type="button" class="deck-btn" data-dir="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15,5 8,12 15,19" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <p class="deck-count" aria-live="polite"><span class="deck-title">Building an AND Gate with Arduino Uno</span><span class="deck-n">1 / 10</span></p>
+    <button type="button" class="deck-btn" data-dir="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9,5 16,12 9,19" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div>
+  <figure class="narration"><figcaption>Narration &nbsp;|&nbsp; <span class="deck-who">Speaker A</span></figcaption><p class="deck-say">Hi, we&#x27;re Zain and Beshr. In this video we&#x27;ll show you how to build an AND gate with an Arduino Uno. Two push buttons are the inputs, one LED is the output, and by the end you&#x27;ll be able to build and test it yourself.</p></figure>
+  <ol class="deck-thumbs"><li><button type="button" class="thumb" data-go="0" aria-label="Slide 1: Building an AND Gate with Arduino Uno"><img src="slides/thumb-01.jpg" width="320" height="180" alt=""></button></li><li><button type="button" class="thumb" data-go="1" aria-label="Slide 2: What We’re Building"><img src="slides/thumb-02.jpg" width="320" height="180" alt=""></button></li><li><button type="button" class="thumb" data-go="2" aria-label="Slide 3: What You Should Know First"><img src="slides/thumb-03.jpg" width="320" height="180" alt=""></button></li><li><button type="button" class="thumb" data-go="3" aria-label="Slide 4: What You’ll Need"><img src="slides/thumb-04.jpg" width="320" height="180" alt=""></button></li><li><button type="button" class="thumb" data-go="4" aria-label="Slide 5: Before You Plug Anything In"><img src="slides/thumb-05.jpg" width="320" height="180" alt=""></button></li><li><button type="button" class="thumb" data-go="5" aria-label="Slide 6: How the Circuit Works"><img src="slides/thumb-06.jpg" width="320" height="180" alt=""></button></li><li><button type="button" class="thumb" data-go="6" aria-label="Slide 7: One Line of Code Does the Logic"><img src="slides/thumb-07.jpg" width="320" height="180" alt=""></button></li><li><button type="button" class="thumb" data-go="7" aria-label="Slide 8: Check Your Result"><img src="slides/thumb-08.jpg" width="320" height="180" alt=""></button></li><li><button type="button" class="thumb" data-go="8" aria-label="Slide 9: One Circuit, Three Gates"><img src="slides/thumb-09.jpg" width="320" height="180" alt=""></button></li><li><button type="button" class="thumb" data-go="9" aria-label="Slide 10: Sources"><img src="slides/thumb-10.jpg" width="320" height="180" alt=""></button></li></ol>
+  <script type="application/json" class="deck-data">[{"src": "slides/and-gate-01.jpg", "title": "Building an AND Gate with Arduino Uno", "who": "Speaker A", "say": "Hi, we're Zain and Beshr. In this video we'll show you how to build an AND gate with an Arduino Uno. Two push buttons are the inputs, one LED is the output, and by the end you'll be able to build and test it yourself."}, {"src": "slides/and-gate-02.jpg", "title": "What We’re Building", "who": "Speaker B", "say": "An AND gate has two inputs and one output, and the output is on only when both inputs are on. In the table, only the last row turns the LED on. Factories use the same idea for safety: a two-hand press only runs while both of the worker's hands are on its buttons."}, {"src": "slides/and-gate-03.jpg", "title": "What You Should Know First", "who": "Speaker A", "say": "A few basics first. The Arduino reads every input as a 1 or a 0. On a breadboard, the rails carry power along the board, and each column of five holes is connected. A resistor limits current. And you'll need to know how to upload code from the Arduino IDE."}, {"src": "slides/and-gate-04.jpg", "title": "What You’ll Need", "who": "Speaker B", "say": "Here's what you need. The wire colors on screen match the video, so you can follow along as you build. If you don't have a 510 ohm resistor, a 1k works too."}, {"src": "slides/and-gate-05.jpg", "title": "Before You Plug Anything In", "who": "Speaker A", "say": "Before you plug anything in: keep the USB cable unplugged while you wire, never connect 5 volts straight to ground, and always use the resistor with the LED. The two most common mistakes are putting the LED in backwards and using the wrong legs on the button. Use two legs that are diagonal from each other."}, {"src": "slides/and-gate-06.jpg", "title": "How the Circuit Works", "who": "Speaker B", "say": "Here's the whole circuit. Pressing a button connects 5 volts to its pin. When it's released, the 10k pull-down resistor keeps the pin at zero, so it doesn't float and read random values. Pin 13 drives the LED through 510 ohms. The AND decision itself happens in code."}, {"src": "slides/and-gate-07.jpg", "title": "One Line of Code Does the Logic", "who": "Speaker A", "say": "In setup, pins 2 and 3 become inputs and pin 13 the output. The loop reads both buttons over and over. The highlighted line is the AND gate: the two ampersands mean AND, so y is 1 only when a and b are both 1."}, {"src": "slides/and-gate-08.jpg", "title": "Check Your Result", "who": "Speaker B", "say": "Now test every case. Nothing pressed, A only, B only: the LED stays off. Press both and it turns on, just like the truth table. If it doesn't, the three most common fixes are on the right."}, {"src": "slides/and-gate-09.jpg", "title": "One Circuit, Three Gates", "who": "Speaker A", "say": "So that's an AND gate. Here's a challenge: without moving a single wire, you can turn it into an OR gate or a NAND gate by changing just one line of code. Give it a try. Thanks for watching!"}, {"src": "slides/and-gate-10.jpg", "title": "Sources", "who": "Speaker B", "say": "Our sources are listed here."}]</script>
+</div></div>
+<div class="prose">
+<section class="reflection"><h3>Reflection</h3><div class="rf"><h4>Collaboration</h4><p>Zain and I made this together. We split the narration between two speakers, taking turns slide by slide, and planned the slides and the recorded demo at the same time so they would match. For example, the wire colors on the slides are the same as the wires in the video, so viewers can copy the build on their own breadboard.</p></div><div class="rf"><h4>Process</h4><p>We wrote the script to be heard, not read: short sentences, one idea per slide, and the key line of code highlighted instead of explained line by line. We also put a safety slide before any wiring and a troubleshooting slide for the three most common mistakes.</p></div><div class="rf"><h4>What I learned</h4><p>A video gives the viewer no way to reread, so the order of information matters even more than in written instructions. Working as a pair made us agree early on that order and on who presents each part.</p></div></section>
+  </div>
+  <nav class="p-nav" aria-label="More projects">
+    <a href="#instructions" class="p-prev"><span>Previous</span>Written Instructions</a>
+    <a href="#projects" class="p-all">All projects</a>
+    <a href="#proposal" class="p-next"><span>Next</span>Innovation Proposal</a>
+  </nav>
+</section>
+<section class="page project" data-page="proposal" data-tab="projects" style="--c:var(--sea)" hidden>
+  <a class="back" href="#projects">All projects</a>
+  <div class="band" data-band="proposal"><svg class="cube" viewBox="25 23 150 150" role="img" aria-label="Open cube with an arrow rising out of it" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="100,120 154,89 154,151 100,182" fill="currentColor" stroke="none"/>
+<g transform="matrix(.54 .31 0 .62 46 89)"></g>
+<g transform="matrix(.54 -.31 0 .62 100 120)"></g>
+<g transform="matrix(.54 -.31 .54 .31 46 89)"><rect x="22" y="22" width="56" height="56" fill="currentColor" stroke="none"/></g>
+<path d="M100 120 L46 89 M100 120 L154 89 M100 120 V182" stroke-width="4"/>
+<polygon points="100,58 154,89 154,151 100,182 46,151 46,89" stroke-width="7"/>
+<path d="M100 92 V16" stroke-width="8"/><polyline points="80,36 100,14 120,36" stroke-width="8"/>
+</svg></div>
+  <header class="p-head">
+    <h2 class="p-title">Innovation Proposal</h2>
+    <p class="p-sub">Q-Trace: Protecting Sensitive Data When Using AI</p>
+    <p class="p-meta">ENG 220 | Team of five | November 2026</p>
+  </header>
+  <section class="asg" aria-label="About this assignment">
+  <div><h3>The assignment</h3><p>In a team, propose an innovation to a real decision-maker: define the problem, review existing solutions, describe the design, and plan its evaluation, implementation and budget, with IEEE-style citations.</p><p class="asg-team"><strong>Team:</strong> Beshr Alsioufy, Muhammad Ahmed, Yessine Aouida, Ahmad Hijazi, Ahmed Mohamed<br><strong>Prepared for:</strong> Ministry of Communications and Information Technology, Qatar</p></div>
+  <div><h3>Skills it shows</h3><ul class="skills-list"><li>Persuasive technical writing</li><li>Research and citation</li><li>Evidence-based claims</li><li>Tables and figures</li><li>Team writing and editing</li></ul></div>
+</section>
+  <div class="prose">
+
+<h3>Executive summary</h3>
+<p>This proposal introduces Q-Trace, a security gateway concept for small businesses in Qatar that use external AI services through company-managed applications. A customer invoice or internal report sent to an AI provider may contain confidential information that the employee did not intend to share. Q-Trace would check these requests before transmission, identify sensitive details in Arabic, English and mixed-language text, and apply the company&rsquo;s approved-service policies. Depending on the risk, it could warn the employee, remove a sensitive field, or block the request. Its proposed advantage is the combination of bilingual inspection, locally managed rules and understandable alerts for small teams. AI-prompt filtering already exists, so these improvements would be tested against established approaches rather than assumed to be unique. The first version would operate as an API gateway for applications deliberately connected to it; requests sent directly through ordinary consumer AI websites would not be covered. Testing would begin with fictional data and measure detection, false alarms and processing delay, followed by a controlled organizational pilot. The proposal supports Qatar National Vision 2030 and Sustainable Development Goals 9 and 16.</p>
+<h3>How it works</h3>
+<p>A company application sends its AI requests to Q-Trace instead of straight to the provider. The gateway checks where each request is going and what it contains, then lets it through, warns the employee, removes a sensitive field, or blocks it.</p>
+<figure class="fig">
+  <img src="proposal/fig1.png" width="1800" height="515" loading="lazy" alt="Flow diagram: Employee to Company application to Q-Trace gateway to Approved AI provider when allowed; the gateway can warn, redact or block if a policy is violated. Only configured company applications pass through the gateway.">
+  <figcaption>Fig. 1. Q-Trace request flow (proposed team architecture)</figcaption>
+</figure>
+<h3>How we would test it</h3>
+<p>The proposal sets measurable success targets for a laboratory test before any pilot. These are targets, not results.</p>
+<div class="stats">
+  <div class="stat"><b>240</b><span>fictional test requests: 80 English, 80 Arabic, 80 mixed</span></div>
+  <div class="stat"><b>&ge;&thinsp;90%</b><span>recall on sensitive requests</span></div>
+  <div class="stat"><b>&lt;&thinsp;10%</b><span>false alarms on safe requests</span></div>
+  <div class="stat"><b>&lt;&thinsp;500&nbsp;ms</b><span>added delay at the 95th percentile</span></div>
+</div>
+<h3>Roadmap and budget</h3>
+<p>A four-year, phased plan in which each stage must pass its checks before the next one starts. The proposal costs only the nine-month pilot: an illustrative <strong>QAR&nbsp;531,300</strong>, including 15% contingency.</p>
+<div class="tl">
+  <div class="tl-bar" aria-hidden="true"><span style="--m:6; background:var(--sky)" title="Requirements and proof of concept"></span><span style="--m:9; background:var(--sea)" title="Development"></span><span style="--m:9; background:var(--sand)" title="Controlled pilot"></span><span style="--m:12; background:var(--coral)" title="Independent validation"></span><span style="--m:12; background:var(--lilac)" title="Conditional expansion"></span></div>
+  <ol class="tl-list"><li style="--c:var(--sky)"><span class="sq"></span><span class="tl-m">Months 1&ndash;6</span><span><strong>Requirements and proof of concept</strong> Assess needs, privacy duties and scope; demonstrate a small gateway.</span></li><li style="--c:var(--sea)"><span class="sq"></span><span class="tl-m">Months 7&ndash;15</span><span><strong>Development</strong> Build bilingual checks, policy management, dashboard and secure logging.</span></li><li style="--c:var(--sand)"><span class="sq"></span><span class="tl-m">Months 16&ndash;24</span><span><strong>Controlled pilot</strong> Test with authorized businesses; review performance, reliability and usability.</span></li><li style="--c:var(--coral)"><span class="sq"></span><span class="tl-m">Months 25&ndash;36</span><span><strong>Independent validation</strong> Security testing, privacy assessment, support planning and corrections.</span></li><li style="--c:var(--lilac)"><span class="sq"></span><span class="tl-m">Months 37&ndash;48</span><span><strong>Conditional expansion</strong> Expand only if funding, evaluation and approvals allow.</span></li></ol>
+</div>
+</div>
+<div class="prose">
+<h3>Read the full proposal</h3>
+<p>All eight pages of the final version, prepared for the Ministry of Communications and Information Technology, Qatar.</p>
+</div>
+<div class="wide"><div class="deck tall" data-deck data-label="Page">
+  <div class="deck-stage" tabindex="0" aria-label="Page viewer. Use the left and right arrow keys to move.">
+    <img class="deck-img" src="proposal/page-1.jpg" width="1275" height="1650" alt="Page 1: Title page">
+  </div>
+  <div class="deck-bar">
+    <button type="button" class="deck-btn" data-dir="-1" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15,5 8,12 15,19" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <p class="deck-count" aria-live="polite"><span class="deck-title">Title page</span><span class="deck-n">1 / 8</span></p>
+    <button type="button" class="deck-btn" data-dir="1" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9,5 16,12 9,19" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div>
+  
+  <ol class="deck-thumbs"><li><button type="button" class="thumb" data-go="0" aria-label="Page 1: Title page"><img src="proposal/thumb-1.jpg" width="180" height="233" alt=""></button></li><li><button type="button" class="thumb" data-go="1" aria-label="Page 2: Executive summary"><img src="proposal/thumb-2.jpg" width="180" height="233" alt=""></button></li><li><button type="button" class="thumb" data-go="2" aria-label="Page 3: Introduction and problem statement"><img src="proposal/thumb-3.jpg" width="180" height="233" alt=""></button></li><li><button type="button" class="thumb" data-go="3" aria-label="Page 4: Goals and existing solutions"><img src="proposal/thumb-4.jpg" width="180" height="233" alt=""></button></li><li><button type="button" class="thumb" data-go="4" aria-label="Page 5: Proposed innovation"><img src="proposal/thumb-5.jpg" width="180" height="233" alt=""></button></li><li><button type="button" class="thumb" data-go="5" aria-label="Page 6: Benefits, feasibility and roadmap"><img src="proposal/thumb-6.jpg" width="180" height="233" alt=""></button></li><li><button type="button" class="thumb" data-go="6" aria-label="Page 7: Budget, challenges and conclusion"><img src="proposal/thumb-7.jpg" width="180" height="233" alt=""></button></li><li><button type="button" class="thumb" data-go="7" aria-label="Page 8: References and AI use disclosure"><img src="proposal/thumb-8.jpg" width="180" height="233" alt=""></button></li></ol>
+  <script type="application/json" class="deck-data">[{"src": "proposal/page-1.jpg", "title": "Title page", "who": "", "say": ""}, {"src": "proposal/page-2.jpg", "title": "Executive summary", "who": "", "say": ""}, {"src": "proposal/page-3.jpg", "title": "Introduction and problem statement", "who": "", "say": ""}, {"src": "proposal/page-4.jpg", "title": "Goals and existing solutions", "who": "", "say": ""}, {"src": "proposal/page-5.jpg", "title": "Proposed innovation", "who": "", "say": ""}, {"src": "proposal/page-6.jpg", "title": "Benefits, feasibility and roadmap", "who": "", "say": ""}, {"src": "proposal/page-7.jpg", "title": "Budget, challenges and conclusion", "who": "", "say": ""}, {"src": "proposal/page-8.jpg", "title": "References and AI use disclosure", "who": "", "say": ""}]</script>
+</div></div>
+<div class="prose">
+<p class="pdf-link"><a class="btn" href="qtrace-proposal.pdf" target="_blank" rel="noopener">Open the full proposal (PDF)</a></p>
+<aside class="ai-note"><strong>AI use disclosure (from the proposal).</strong> The proposal was developed and reviewed by the team. AI tools were used selectively to assist with drafting, proofreading, and minor wording improvements. All sources, technical claims, and final decisions were independently reviewed by the team.</aside>
+
+<section class="reflection"><h3>Reflection</h3><div class="rf"><h4>Teamwork</h4><p>Q-Trace was written by a team of five. Agreeing early on one specific problem (accidental leaks of sensitive data through company AI tools) and one audience (Qatar&rsquo;s Ministry of Communications and Information Technology) gave all five of us a shared target for every section.</p></div><div class="rf"><h4>Making careful claims</h4><p>The final version is careful about what it claims. AI-prompt filtering already exists, so instead of calling Q-Trace unique, the proposal compares it with Cloudflare AI Gateway and PromptShield, states what the sources do and do not show, and labels every number as a target or a planning assumption rather than a result.</p></div><div class="rf"><h4>AI use</h4><p>As our disclosure states, the team used AI selectively for drafting help, proofreading and minor wording, and reviewed every source, technical claim and final decision ourselves. For a proposal about protecting data sent to AI tools, holding ourselves to that standard mattered.</p></div><div class="rf"><h4>What I learned</h4><p>A proposal persuades when the reader can trust it. Stating the limits openly, such as no coverage of personal AI accounts and a pilot budget that is not a national budget, made the case stronger.</p></div></section>
+  </div>
+  <nav class="p-nav" aria-label="More projects">
+    <a href="#video" class="p-prev"><span>Previous</span>Instructional Video</a>
+    <a href="#projects" class="p-all">All projects</a>
+    <a href="#events" class="p-next"><span>Next</span>Events</a>
+  </nav>
+</section>
+<section class="page project" data-page="events" data-tab="projects" style="--c:var(--pistachio)" hidden>
+  <a class="back" href="#projects">All projects</a>
+  <div class="band" data-band="events"><svg class="cube" viewBox="25 16 150 150" role="img" aria-label="Cube used as a podium with a microphone" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="100,120 154,89 154,151 100,182" fill="currentColor" stroke="none"/>
+<g transform="matrix(.54 .31 0 .62 46 89)"></g>
+<g transform="matrix(.54 -.31 0 .62 100 120)"></g>
+<g transform="matrix(.54 -.31 .54 .31 46 89)"><circle cx="50" cy="50" r="17" fill="currentColor" stroke="none"/></g>
+<path d="M100 120 L46 89 M100 120 L154 89 M100 120 V182" stroke-width="4"/>
+<polygon points="100,58 154,89 154,151 100,182 46,151 46,89" stroke-width="7"/>
+<path d="M100 89 V44" stroke-width="6"/><path d="M80 22 Q80 46 100 46 Q120 46 120 22" stroke-width="5"/>
+<rect x="88" y="-4" width="24" height="38" rx="12" fill="currentColor" stroke="none"/>
+<path d="M93 6 H107 M93 14 H107 M93 22 H107" style="stroke:var(--c)" stroke-width="3"/>
+</svg></div>
+  <header class="p-head">
+    <h2 class="p-title">Events</h2>
+    <p class="p-sub">Two events from this semester</p>
+    <p class="p-meta">Event reflections | Fall 2026</p>
+  </header>
+  
+  <div class="prose">
+
+<article class="event">
+  <p class="ev-type">Main event &nbsp;|&nbsp; Public talk</p>
+  <h3 class="ev-title">Agentic AI, Digital Policy and the Future of Public Governance</h3>
+  <dl class="ev-facts">
+    <dt>Speaker</dt><dd>Dr. Hasnain Bokhari, Head of Digital Policy and Artificial Intelligence, Willy Brandt School of Public Policy, University of Erfurt</dd>
+    <dt>Hosted by</dt><dd>College of Public Policy, Hamad Bin Khalifa University</dd>
+    <dt>Date</dt><dd>6 October 2026, Minaretein, Education City</dd>
+  </dl>
+  <h4>About the talk</h4>
+  <p>The talk looked at how agentic AI, systems that act and make decisions on their own rather than only answering questions, is changing how governments work. It covered the benefits for public services and decision-making, and the regulatory, ethical and accountability problems that come with them.</p>
+  <h4>What I learned</h4>
+  <ul class="learn">
+    <li><strong>Agentic AI raises the stakes.</strong> When a system takes actions instead of giving suggestions, its mistakes reach people directly, without someone checking first.</li>
+    <li><strong>Someone must be accountable.</strong> Faster services and better decisions are real benefits, but a government still has to answer for what its AI systems do.</li>
+    <li><strong>Human oversight has to be designed in.</strong> Transparency and human review need to be part of the system from the start, not added after something goes wrong.</li>
+    <li><strong>Trust depends on data governance.</strong> People will accept AI in public services only if they trust how their data is collected, used and protected.</li>
+  </ul>
+  <h4>How it connects to my work</h4>
+  <p>The talk connects directly to Q-Trace, my team&rsquo;s innovation proposal. Q-Trace applies the same ideas at a smaller scale: it puts rules written by people between employees and AI services, explains its decisions in plain language, and keeps limited records for accountability. The talk showed me that the same questions of oversight and trust apply when the organization using AI is an entire government.</p>
+  <p class="ev-link"><a href="https://www.hbku.edu.qa/en/academic-events/CPP-AAIDPFPG" target="_blank" rel="noopener">Event page on hbku.edu.qa</a></p>
+</article>
+
+<article class="event minor">
+  <p class="ev-type">Also this semester &nbsp;|&nbsp; Workshop</p>
+  <h3 class="ev-title">Consulting workshop: breaking a case</h3>
+  <p>This semester I attended a consulting workshop on how to break a case: how to take a business problem I had never seen before and turn it into a plan I could actually work through.</p>
+  <h4>What I learned</h4>
+  <ul class="learn">
+    <li><strong>Start with the question.</strong> Restate the problem and ask clarifying questions until it is clear what the client needs to decide.</li>
+    <li><strong>Build a structure.</strong> Split the problem into a few parts that don&rsquo;t overlap and together cover everything. A profit problem, for example, splits into revenue and costs, and each of those splits again.</li>
+    <li><strong>Lead with a hypothesis.</strong> Pick the most likely answer early and use the data to test it, instead of collecting everything first.</li>
+    <li><strong>End with a recommendation.</strong> Close with one clear answer, the reasons behind it, and the main risks.</li>
+  </ul>
+</article>
+
+
+  </div>
+  <nav class="p-nav" aria-label="More projects">
+    <a href="#proposal" class="p-prev"><span>Previous</span>Innovation Proposal</a>
+    <a href="#projects" class="p-all">All projects</a>
+    <a href="#resume" class="p-next"><span>Next</span>Résumé / CV</a>
+  </nav>
+</section>
+  </main>
+
+  <footer class="foot wrap">Mohamad Beshr Alsioufy &nbsp;|&nbsp; ENG 220 e-portfolio &nbsp;|&nbsp; Fall 2026</footer>
+</div>
+<script>
+(function(){
+  var MORPH = ["resume","mechanism","instructions","video","proposal","events"];
+  var pages = Array.prototype.slice.call(document.querySelectorAll(".page"));
+  var ids = pages.map(function(p){ return p.dataset.page; });
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tabs a"));
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var current = null;
+
+  function pageEl(id){ return document.querySelector('.page[data-page="'+id+'"]'); }
+  function tileIn(page, id){ return document.querySelector('.page[data-page="'+page+'"] [data-tile="'+id+'"]'); }
+  function bandOf(id){ return document.querySelector('[data-band="'+id+'"]'); }
+  function name(el){ if(!el) return; el.style.viewTransitionName = "hero-bg"; var s = el.querySelector(".cube"); if(s) s.style.viewTransitionName = "hero-icon"; }
+  function clearNames(){ document.querySelectorAll("[data-tile],[data-band],.cube").forEach(function(el){ el.style.viewTransitionName = ""; }); }
+  function parse(){ var h = location.hash.replace(/^#/, ""); return ids.indexOf(h) > -1 ? h : "home"; }
+  function morphable(id){ return MORPH.indexOf(id) > -1; }
+  function jump(y){ window.scrollTo({ top:y, behavior:"instant" }); }
+
+  function render(id, from, morphOut){
+    pages.forEach(function(p){ p.hidden = p.dataset.page !== id; });
+    var tab = pageEl(id).dataset.tab || id;
+    tabs.forEach(function(a){ if (a.getAttribute("href") === "#" + tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    if (morphOut){ var t = tileIn(id, from); if (t) t.scrollIntoView({ block:"center", behavior:"instant" }); }
+    else if (from !== null) jump(0);
+    current = id;
+  }
+
+  function route(){
+    var id = parse(), from = current;
+    if (from === null || from === id){ render(id, from, false); return; }
+    var morphIn = morphable(id) && (from === "home" || from === "projects") && !!tileIn(from, id);
+    var morphOut = morphable(from) && (id === "home" || id === "projects") && !!tileIn(id, from);
+    clearNames();
+    if (morphIn) name(tileIn(from, id));
+    if (morphOut) name(bandOf(from));
+    var update = function(){
+      clearNames();
+      render(id, from, morphOut);
+      if (morphIn) name(bandOf(id));
+      if (morphOut) name(tileIn(id, from));
+    };
+    if (document.startViewTransition && !reduce){
+      var vt = document.startViewTransition(update);
+      vt.finished.then(clearNames, clearNames);
+    } else update();
+  }
+  window.addEventListener("hashchange", route);
+  route();
+
+  document.querySelectorAll("[data-deck]").forEach(function(deck){
+    var data = JSON.parse(deck.querySelector(".deck-data").textContent);
+    var label = deck.getAttribute("data-label") || "Slide";
+    var img = deck.querySelector(".deck-img"), stage = deck.querySelector(".deck-stage");
+    var titleEl = deck.querySelector(".deck-title"), nEl = deck.querySelector(".deck-n");
+    var whoEl = deck.querySelector(".deck-who"), sayEl = deck.querySelector(".deck-say");
+    var prev = deck.querySelector('[data-dir="-1"]'), next = deck.querySelector('[data-dir="1"]');
+    var thumbs = Array.prototype.slice.call(deck.querySelectorAll(".thumb"));
+    var i = 0;
+    function show(k){
+      if (k < 0 || k >= data.length || k === i && img.getAttribute("src") === data[k].src) return;
+      i = k; var d = data[k];
+      img.classList.add("swap");
+      var pre = new Image();
+      pre.onload = pre.onerror = function(){ img.src = d.src; img.alt = label + " " + (k + 1) + ": " + d.title; img.classList.remove("swap"); };
+      pre.src = d.src;
+      titleEl.textContent = d.title; nEl.textContent = (k + 1) + " / " + data.length;
+      if (whoEl) whoEl.textContent = d.who;
+      if (sayEl) sayEl.textContent = d.say;
+      prev.disabled = k === 0; next.disabled = k === data.length - 1;
+      thumbs.forEach(function(t, j){ t.setAttribute("aria-current", j === k ? "true" : "false"); });
+      if (k + 1 < data.length){ var nx = new Image(); nx.src = data[k + 1].src; }
+    }
+    prev.addEventListener("click", function(){ show(i - 1); });
+    next.addEventListener("click", function(){ show(i + 1); });
+    thumbs.forEach(function(t){ t.addEventListener("click", function(){ show(+t.dataset.go); }); });
+    document.addEventListener("keydown", function(e){
+      if (deck.closest(".page").hidden) return;
+      var tag = (e.target && e.target.tagName) || "";
+      if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+      var decks = deck.closest(".page").querySelectorAll("[data-deck]");
+      if (decks.length > 1 && !deck.contains(document.activeElement)) return;
+      if (e.key === "ArrowRight"){ show(i + 1); }
+      else if (e.key === "ArrowLeft"){ show(i - 1); }
+    });
+    var x0 = null;
+    stage.addEventListener("touchstart", function(e){ x0 = e.touches[0].clientX; }, { passive:true });
+    stage.addEventListener("touchend", function(e){ if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
+    prev.disabled = true;
+    thumbs[0].setAttribute("aria-current", "true");
+  });
+
+  document.querySelectorAll("[data-copy]").forEach(function(btn){
+    var original = btn.textContent;
+    btn.addEventListener("click", function(){
+      var target = document.getElementById(btn.getAttribute("data-target"));
+      var done = function(msg){ btn.textContent = msg; setTimeout(function(){ btn.textContent = original; }, 1800); };
+      var fallback = function(){
+        if (!target) return done("Select the address");
+        var sel = window.getSelection(), range = document.createRange();
+        range.selectNodeContents(target); sel.removeAllRanges(); sel.addRange(range); done("Selected");
+      };
+      try { navigator.clipboard.writeText(btn.getAttribute("data-copy")).then(function(){ done("Copied"); }, fallback); } catch(e){ fallback(); }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
